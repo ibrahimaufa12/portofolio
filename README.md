@@ -240,3 +240,4 @@ python3 design/render_og.py                 # design/og-card.html → public/og.
 4. `npm run build && npm run start`, or deploy to Vercel/Netlify/any Node host that supports Next.js 16. No database or extra services are required beyond the optional email/webhook provider.
 5. If you change the domain, update any platform-level redirects and verify the OG card at your live URL (`/og.jpg`).
 # portofolio
+# portofolio
