@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<link rel="stylesheet" href="mock.css" />
+<style>
+  body { height: 1200px; overflow: hidden; display: flex; background: #F4F5F4; }
+  .side { width: 266px; background: #fff; border-right: 1px solid var(--line); padding: 26px 18px 22px; display: flex; flex-direction: column; flex: none; }
+  .logo { display: flex; align-items: center; gap: 11px; font-size: 23px; font-weight: 800; letter-spacing: -0.045em; padding: 0 8px; }
+  .logo i { width: 34px; height: 34px; border-radius: 11px; background: var(--accent-2); color: #fff; display: grid; place-items: center; font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 24px; }
+  .ws { display: flex; align-items: center; gap: 11px; border: 1px solid var(--line); border-radius: 15px; padding: 10px 12px; margin-top: 24px; }
+  .ws .im { width: 34px; height: 34px; border-radius: 10px; background: var(--ink); color: var(--mint); display: grid; place-items: center; font-family: var(--serif); font-size: 19px; }
+  .ws b { display: block; font-size: 14px; letter-spacing: -0.01em; }
+  .ws small { font-size: 11.5px; color: var(--muted); font-weight: 600; }
+  .ws svg { margin-left: auto; width: 15px; height: 15px; color: var(--muted); }
+  .lab { font-family: var(--mono); font-size: 10px; letter-spacing: .16em; text-transform: uppercase; color: #9a9da1; padding: 0 10px; margin: 28px 0 10px; }
+  .item { display: flex; align-items: center; gap: 12px; height: 46px; padding: 0 12px; border-radius: 13px; font-size: 15px; font-weight: 600; color: #4a4e54; margin-bottom: 4px; }
+  .item svg { width: 19px; height: 19px; flex: none; }
+  .item .badge { margin-left: auto; background: var(--mist); color: #55595e; font-size: 11.5px; font-weight: 800; padding: 3px 8px; border-radius: 99px; }
+  .item.on { background: #E9EEFE; color: var(--accent-2); font-weight: 700; }
+  .item.on .badge { background: var(--accent-2); color: #fff; }
+  .user { margin-top: auto; display: flex; align-items: center; gap: 11px; border: 1px solid var(--line); border-radius: 16px; padding: 11px 12px; }
+  .avatar { width: 38px; height: 38px; border-radius: 99px; background: var(--mint); display: grid; place-items: center; font-weight: 800; font-size: 13px; color: #24483b; flex: none; }
+  .user b { display: block; font-size: 14px; }
+  .user small { font-size: 11.5px; color: var(--muted); font-weight: 600; }
+  .user svg { margin-left: auto; width: 17px; height: 17px; color: var(--muted); }
+  .main { flex: 1; padding: 26px 38px 0; overflow: hidden; }
+  .topbar { display: flex; align-items: center; gap: 14px; }
+  .search { flex: 1; max-width: 430px; height: 48px; background: #fff; border: 1px solid var(--line); border-radius: 99px; display: flex; align-items: center; gap: 10px; padding: 0 20px; color: #9a9da1; font-size: 14.5px; font-weight: 500; }
+  .search svg { width: 18px; height: 18px; }
+  .iconbtn { width: 48px; height: 48px; border-radius: 99px; background: #fff; border: 1px solid var(--line); display: grid; place-items: center; }
+  .iconbtn svg { width: 19px; height: 19px; }
+  .topbar .spacer { flex: 1; }
+  .hello { display: flex; align-items: flex-end; justify-content: space-between; margin-top: 30px; }
+  h1 { font-size: 40px; font-weight: 800; letter-spacing: -0.045em; }
+  .hello p { font-size: 16px; color: var(--muted); font-weight: 500; margin-top: 7px; }
+  .date { display: inline-flex; align-items: center; gap: 9px; background: #fff; border: 1px solid var(--line); border-radius: 99px; padding: 11px 18px; font-size: 13.5px; font-weight: 700; }
+  .date svg { width: 16px; height: 16px; color: var(--accent-2); }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 26px; }
+  .stat { background: #fff; border: 1px solid var(--line); border-radius: 22px; padding: 21px 22px 20px; position: relative; }
+  .stat .lbl { font-size: 14px; font-weight: 600; color: var(--muted); display: flex; align-items: center; justify-content: space-between; }
+  .stat .lbl span { width: 34px; height: 34px; border-radius: 11px; display: grid; place-items: center; }
+  .stat .lbl svg { width: 17px; height: 17px; }
+  .stat strong { display: block; font-size: 42px; letter-spacing: -0.045em; font-weight: 800; margin-top: 14px; line-height: 1; }
+  .stat .foot { display: flex; align-items: center; gap: 8px; margin-top: 13px; font-size: 12.5px; font-weight: 600; color: var(--muted); }
+  .up { background: #E4F2EC; color: #1f7a56; font-weight: 800; font-size: 11.5px; padding: 4px 8px; border-radius: 99px; }
+  .up.blue { background: #E9EEFE; color: var(--accent-2); }
+  .grid { display: grid; grid-template-columns: 1.65fr 1fr; gap: 18px; margin-top: 18px; }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 24px; padding: 22px 24px; }
+  .card .head { display: flex; align-items: center; justify-content: space-between; }
+  .card h3 { font-size: 18px; font-weight: 800; letter-spacing: -0.025em; }
+  .card .head small { font-size: 12.5px; color: var(--muted); font-weight: 600; }
+  .legend { display: flex; gap: 16px; font-size: 12px; font-weight: 700; color: var(--muted); }
+  .legend i { display: inline-block; width: 9px; height: 9px; border-radius: 99px; margin-right: 6px; }
+  .chart { margin-top: 14px; }
+  .chart svg { width: 100%; height: 190px; display: block; }
+  .xlab { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 10px; color: #9a9da1; letter-spacing: .1em; padding: 0 2px; }
+  .ms { display: flex; gap: 13px; padding: 14px 0; border-top: 1px solid var(--line); align-items: center; }
+  .ms:first-of-type { border-top: 0; margin-top: 8px; }
+  .ms .d { width: 46px; height: 50px; border-radius: 13px; background: var(--paper); border: 1px solid var(--line); display: grid; place-items: center; text-align: center; flex: none; }
+  .ms .d b { display: block; font-size: 17px; line-height: 1.05; }
+  .ms .d small { font-family: var(--mono); font-size: 8.5px; color: var(--muted); text-transform: uppercase; letter-spacing: .1em; }
+  .ms .t b { display: block; font-size: 14.5px; letter-spacing: -0.01em; }
+  .ms .t small { font-size: 12.5px; color: var(--muted); font-weight: 600; }
+  .ms .pill { margin-left: auto; font-size: 11px; font-weight: 800; padding: 6px 10px; border-radius: 99px; }
+  .ms .pill.mint { background: #E4F2EC; color: #1f7a56; }
+  .ms .pill.blue { background: #E9EEFE; color: var(--accent-2); }
+  .ms .pill.ink { background: var(--ink); color: #fff; }
+  .table { margin-top: 18px; padding-bottom: 18px; }
+  .tr { display: grid; grid-template-columns: 2.1fr 1fr 1.25fr .8fr .7fr; align-items: center; gap: 14px; padding: 13px 0; border-top: 1px solid var(--line); }
+  .tr.th { border-top: 0; font-family: var(--mono); font-size: 10px; text-transform: uppercase; letter-spacing: .14em; color: #9a9da1; padding: 12px 0 8px; }
+  .pn { display: flex; align-items: center; gap: 12px; }
+  .pn .ic { width: 36px; height: 36px; border-radius: 11px; display: grid; place-items: center; font-family: var(--serif); font-size: 19px; flex: none; }
+  .pn b { display: block; font-size: 14.5px; letter-spacing: -0.01em; }
+  .pn small { font-size: 12px; color: var(--muted); font-weight: 600; }
+  .tr .cl { font-size: 13.5px; font-weight: 600; color: #4a4e54; }
+  .prog { height: 7px; background: var(--mist); border-radius: 99px; overflow: hidden; }
+  .prog i { display: block; height: 100%; border-radius: 99px; background: var(--accent); }
+  .tr .pct { font-size: 13px; font-weight: 800; text-align: right; }
+  .st { justify-self: end; font-size: 11px; font-weight: 800; padding: 6px 11px; border-radius: 99px; }
+  .st.mint { background: #E4F2EC; color: #1f7a56; }
+  .st.blue { background: #E9EEFE; color: var(--accent-2); }
+  .st.amber { background: #FDF1DC; color: #8a5a10; }
+</style>
+</head>
+<body>
+  <aside class="side">
+    <div class="logo"><i>a</i> atlas</div>
+    <div class="ws"><span class="im">N</span><div><b>Studio Nara</b><small>Client workspace</small></div>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m7 9 5-5 5 5M7 15l5 5 5-5"/></svg></div>
+    <div class="lab">Workspace</div>
+    <div class="item on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>Overview</div>
+    <div class="item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Projects<span class="badge">8</span></div>
+    <div class="item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3 8-8"/><path d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/></svg>Tasks<span class="badge">3</span></div>
+    <div class="item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>Files</div>
+    <div class="item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/></svg>Invoices</div>
+    <div class="item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a8 8 0 0 1-8 8H4l2-4a8 8 0 1 1 15-4z"/></svg>Messages</div>
+    <div class="lab">Account</div>
+    <div class="item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-2.9-1.2l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.7 1.7 0 0 0 3 15H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.2-2.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.7 1.7 0 0 0 10 3V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 2.9 1.2l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1A1.7 1.7 0 0 0 21 10h.1a2 2 0 1 1 0 4H21a1.7 1.7 0 0 0-1.6 1z"/></svg>Settings</div>
+    <div class="user"><span class="avatar">DP</span><div><b>Dina Prameswari</b><small>Studio manager</small></div>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg></div>
+  </aside>
+
+  <main class="main">
+    <div class="topbar">
+      <div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Search projects, files, invoices…</div>
+      <div class="spacer"></div>
+      <div class="iconbtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M10.3 21a2 2 0 0 0 3.4 0"/></svg></div>
+      <span class="pill blue sm">New project
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
+    </div>
+
+    <div class="hello">
+      <div><h1>Good morning, Dina</h1><p>Here’s what’s moving across your projects this week.</p></div>
+      <div class="date"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></svg> Dec 14 — 20, 2026</div>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><div class="lbl">Active projects <span style="background:#E9EEFE;color:#4462ec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span></div><strong>08</strong><div class="foot"><span class="up">+2</span> started this month</div></div>
+      <div class="stat"><div class="lbl">Awaiting your review <span style="background:#E4F2EC;color:#1f7a56"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3 8-8"/><path d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/></svg></span></div><strong>03</strong><div class="foot"><span class="up blue">Today</span> 2 need feedback by 5 pm</div></div>
+      <div class="stat"><div class="lbl">Hours tracked <span style="background:#FDF1DC;color:#8a5a10"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span></div><strong>126.5</strong><div class="foot"><span class="up">78%</span> of the 160h monthly budget</div></div>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <div class="head"><h3>Project velocity</h3><div class="legend"><span><i style="background:#5577f5"></i>Delivered</span><span><i style="background:#b8e2d0"></i>Planned</span></div></div>
+        <div class="chart">
+          <svg viewBox="0 0 640 190" preserveAspectRatio="none">
+            <g stroke="#e5e7e9" stroke-width="1"><path d="M0 40h640M0 85h640M0 130h640M0 175h640"/></g>
+            <path d="M0 150 C60 140 90 120 150 126 C210 132 240 96 310 100 C380 104 410 70 470 66 C530 62 580 34 640 24 L640 190 L0 190 Z" fill="#e9f4ef" opacity=".85"/>
+            <path d="M0 150 C60 140 90 120 150 126 C210 132 240 96 310 100 C380 104 410 70 470 66 C530 62 580 34 640 24" fill="none" stroke="#5577f5" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M0 164 C70 160 100 150 170 150 C240 150 270 128 340 130 C410 132 450 106 510 104 C570 102 600 84 640 78" fill="none" stroke="#b8e2d0" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="1 9"/>
+            <circle cx="470" cy="66" r="9" fill="#fff" stroke="#5577f5" stroke-width="4"/>
+          </svg>
+          <div class="xlab"><span>W1</span><span>W2</span><span>W3</span><span>W4</span><span>W5</span><span>W6</span><span>W7</span><span>W8</span></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="head"><h3>Upcoming</h3><small>This week</small></div>
+        <div class="ms"><div class="d"><div><b>16</b><small>Dec</small></div></div><div class="t"><b>Homepage review</b><small>Studio Nara — Website</small></div><span class="pill blue">Review</span></div>
+        <div class="ms"><div class="d"><div><b>18</b><small>Dec</small></div></div><div class="t"><b>Shop build handoff</b><small>Tanah &amp; Clay — E-commerce</small></div><span class="pill mint">On track</span></div>
+        <div class="ms"><div class="d"><div><b>20</b><small>Dec</small></div></div><div class="t"><b>Launch: Client portal</b><small>Atlas — Web application</small></div><span class="pill ink">Launch</span></div>
+      </div>
+    </div>
+
+    <div class="card table">
+      <div class="head"><h3>Recent projects</h3><small>View all →</small></div>
+      <div class="tr th"><span>Project</span><span>Client</span><span>Progress</span><span>Status</span><span></span></div>
+      <div class="tr"><div class="pn"><span class="ic" style="background:#E9EEFE;color:#4462ec">M</span><div><b>Marlow &amp; Co. website</b><small>Business website</small></div></div><span class="cl">Marlow &amp; Co.</span><div class="prog"><i style="width:82%"></i></div><span class="st mint">On track</span><span class="pct">82%</span></div>
+      <div class="tr"><div class="pn"><span class="ic" style="background:#E4F2EC;color:#1f7a56">P</span><div><b>Pockit launch page</b><small>Landing page</small></div></div><span class="cl">Pockit</span><div class="prog"><i style="width:64%;background:#b8e2d0"></i></div><span class="st blue">In review</span><span class="pct">64%</span></div>
+      <div class="tr"><div class="pn"><span class="ic" style="background:#FDF1DC;color:#8a5a10">A</span><div><b>Atlas client portal</b><small>Web application</small></div></div><span class="cl">Atlas Studio</span><div class="prog"><i style="width:93%"></i></div><span class="st amber">Launch week</span><span class="pct">93%</span></div>
+      <div class="tr"><div class="pn"><span class="ic" style="background:#F5E7EF;color:#8b3a6a">A</span><div><b>Aksara company profile</b><small>Corporate website</small></div></div><span class="cl">Aksara Build</span><div class="prog"><i style="width:41%;background:#b8e2d0"></i></div><span class="st mint">In progress</span><span class="pct">41%</span></div>
+    </div>
+  </main>
+</body>
+</html>

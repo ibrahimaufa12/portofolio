@@ -1,0 +1,67 @@
+@import url("./mock.css");
+
+html,
+body {
+  width: 780px;
+  height: 1688px;
+  overflow: hidden;
+}
+
+body {
+  position: relative;
+}
+
+.pad {
+  padding-left: 44px;
+  padding-right: 44px;
+}
+
+.m-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 100px;
+}
+
+.burger {
+  width: 52px;
+  height: 52px;
+  border-radius: 99px;
+  border: 1px solid var(--line-2);
+  display: grid;
+  place-items: center;
+}
+
+.burger i {
+  display: block;
+  width: 20px;
+  height: 2px;
+  background: var(--ink);
+  box-shadow: 0 6px 0 var(--ink);
+  transform: translateY(-3px);
+}
+
+.m-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--accent-2);
+  margin-bottom: 22px;
+}
+
+.m-cta-row {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-top: 30px;
+}
+
+.textlink {
+  font-weight: 700;
+  font-size: 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border-bottom: 1.5px solid var(--ink);
+  padding-bottom: 4px;
+}

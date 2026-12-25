@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<link rel="stylesheet" href="mobile.css" />
+<style>
+  body { background: var(--paper); }
+  .glow { position: absolute; width: 560px; height: 560px; border-radius: 999px; background: radial-gradient(closest-side, rgba(184,226,208,.7), rgba(184,226,208,0)); left: -200px; top: 520px; }
+  .glow.two { left: auto; right: -240px; top: -180px; background: radial-gradient(closest-side, rgba(85,119,245,.16), rgba(85,119,245,0)); }
+  .logo { font-size: 28px; font-weight: 800; letter-spacing: -0.05em; display: flex; align-items: center; gap: 2px; position: relative; z-index: 2; }
+  .logo i { width: 10px; height: 10px; background: var(--accent-2); border-radius: 99px; display: inline-block; margin-left: 3px; }
+  .hero { text-align: center; padding-top: 34px; position: relative; z-index: 2; }
+  .tag { display: inline-flex; align-items: center; gap: 10px; background: #fff; border: 1px solid var(--line); padding: 10px 18px 10px 12px; border-radius: 99px; font-size: 14.5px; font-weight: 600; color: #3e4247; box-shadow: 0 10px 24px -18px rgba(23,25,27,.3); }
+  .tag em { width: 22px; height: 22px; border-radius: 99px; background: var(--mint); display: grid; place-items: center; }
+  .tag em::after { content: ""; width: 7px; height: 7px; border-radius: 99px; background: #1f7a56; }
+  h1 { font-size: 88px; line-height: 0.93; letter-spacing: -0.055em; font-weight: 800; margin-top: 28px; }
+  h1 .serif { font-weight: 400; letter-spacing: -0.02em; color: var(--accent-2); font-size: 1.04em; }
+  .sub { font-size: 20px; line-height: 1.55; color: var(--muted); max-width: 580px; margin: 24px auto 0; }
+  .form { display: flex; align-items: center; gap: 8px; background: #fff; border: 1px solid var(--line); padding: 8px; border-radius: 999px; width: 600px; margin: 32px auto 0; box-shadow: 0 24px 50px -30px rgba(23,25,27,.32); }
+  .form span.ph { flex: 1; text-align: left; padding-left: 22px; color: #9a9da1; font-size: 17px; font-weight: 500; }
+  .fine { margin-top: 16px; font-size: 14px; color: var(--muted); display: flex; justify-content: center; gap: 16px; }
+  .panel { position: relative; margin: 38px 44px 0; height: 560px; border-radius: 40px; background: #e7f3ee; overflow: hidden; }
+  .panel::before { content: ""; position: absolute; inset: 0; background-image: radial-gradient(rgba(23,25,27,.16) 1.3px, transparent 1.3px); background-size: 26px 26px; opacity: .5; }
+  .phone { position: absolute; width: 280px; height: 560px; background: var(--ink); border-radius: 46px; padding: 9px; box-shadow: 0 40px 70px -30px rgba(23,25,27,.5); left: 50%; top: 52px; margin-left: -140px; transform: rotate(-3deg); }
+  .screen { width: 100%; height: 100%; background: var(--paper); border-radius: 38px; overflow: hidden; padding: 24px 20px; position: relative; }
+  .notch { position: absolute; top: 20px; left: 50%; transform: translateX(-50%); width: 80px; height: 22px; background: var(--ink); border-radius: 99px; z-index: 3; }
+  .p-top { display: flex; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 700; color: var(--muted); margin-top: 16px; }
+  .p-top b { color: var(--ink); font-size: 15px; }
+  .balance { margin-top: 18px; background: var(--accent-2); color: #fff; border-radius: 24px; padding: 20px; }
+  .balance small { font-size: 11px; opacity: .75; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; }
+  .balance strong { display: block; font-size: 30px; letter-spacing: -0.03em; margin-top: 6px; }
+  .balance .row { display: flex; justify-content: space-between; margin-top: 22px; font-size: 12px; opacity: .85; font-weight: 600; }
+  .p-title { display: flex; justify-content: space-between; align-items: baseline; margin-top: 22px; font-size: 14px; font-weight: 800; }
+  .p-title span { font-size: 12px; color: var(--accent-2); font-weight: 700; }
+  .bars { display: flex; align-items: flex-end; gap: 10px; height: 100px; margin-top: 14px; }
+  .bars i { flex: 1; background: #e4e7ea; border-radius: 7px 7px 4px 4px; }
+  .bars i.on { background: var(--accent); }
+  .bars i.mint { background: var(--mint); }
+  .tx { margin-top: 18px; display: flex; flex-direction: column; gap: 10px; }
+  .tx div { display: flex; align-items: center; gap: 10px; background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 10px 12px; }
+  .tx em { width: 32px; height: 32px; border-radius: 10px; flex: none; }
+  .tx b { font-size: 13px; display: block; }
+  .tx small { font-size: 11px; color: var(--muted); font-weight: 600; }
+  .tx span { margin-left: auto; font-size: 13px; font-weight: 800; }
+  .tx span.plus { color: #1f8a62; }
+  .float { position: absolute; background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 15px 18px; box-shadow: 0 24px 48px -24px rgba(23,25,27,.32); display: flex; align-items: center; gap: 12px; z-index: 3; }
+  .float .ic { width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center; flex: none; font-weight: 800; }
+  .float b { font-size: 14px; display: block; letter-spacing: -0.01em; }
+  .float small { font-size: 12px; color: var(--muted); font-weight: 600; }
+  .f1 { left: 64px; top: 120px; transform: rotate(-4deg); }
+  .f2 { right: 56px; top: 410px; transform: rotate(3deg); }
+  .seal { position: absolute; right: 70px; top: 110px; width: 124px; height: 124px; border-radius: 999px; background: var(--ink); color: #fff; display: grid; place-items: center; text-align: center; transform: rotate(8deg); box-shadow: 0 26px 50px -24px rgba(23,25,27,.6); }
+  .seal b { font-family: var(--serif); font-size: 30px; line-height: .95; font-weight: 400; }
+  .seal span { display: block; font-family: var(--mono); font-size: 8px; letter-spacing: .16em; margin-top: 7px; color: var(--mint); }
+  .spark { position: absolute; left: 82px; top: 360px; color: var(--accent); font-family: var(--serif); font-size: 100px; line-height: 1; transform: rotate(12deg); z-index: 2; }
+</style>
+</head>
+<body>
+  <div class="glow"></div><div class="glow two"></div>
+  <header class="m-top pad">
+    <div class="logo">pockit<i></i></div>
+    <div class="burger"><i></i></div>
+  </header>
+  <section class="hero pad">
+    <div class="tag"><em></em> Now open for early access</div>
+    <h1>Money, finally<br /><span class="serif italic">making sense.</span></h1>
+    <p class="sub">One calm place to see what came in, what went out, and what you can safely spend this month.</p>
+    <div class="form"><span class="ph">you@email.com</span><span class="pill blue sm">Join waitlist
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></div>
+    <div class="fine"><span>Free during early access</span><span>·</span><span>No card required</span></div>
+  </section>
+  <section class="panel">
+    <div class="spark">✳</div>
+    <div class="phone"><div class="notch"></div><div class="screen">
+      <div class="p-top"><span>9:41</span><b>pockit</b><span>•••</span></div>
+      <div class="balance"><small>Total balance</small><strong>Rp 12.480.000</strong><div class="row"><span>•••• 4821</span><span>08 / 29</span></div></div>
+      <div class="p-title">This month <span>− Rp 3.240.000</span></div>
+      <div class="bars"><i style="height:38%"></i><i class="on" style="height:64%"></i><i style="height:46%"></i><i class="mint" style="height:80%"></i><i style="height:52%"></i><i class="on" style="height:92%"></i><i style="height:40%"></i></div>
+      <div class="tx">
+        <div><em style="background:#e4f2ec"></em><div><b>Salary</b><small>Today</small></div><span class="plus">+ 9.200.000</span></div>
+        <div><em style="background:#e7ebff"></em><div><b>Groceries</b><small>Yesterday</small></div><span>− 285.000</span></div>
+      </div>
+    </div></div>
+    <div class="float f1"><div class="ic" style="background:var(--mint)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#17191b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div><div><b>Rent paid on time</b><small>Auto-categorised</small></div></div>
+    <div class="float f2"><div class="ic" style="background:#e7ebff;color:var(--accent-2)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></div><div><b>Spending down 12%</b><small>Compared to May</small></div></div>
+    <div class="seal"><div><b>Simple<br />by design</b><span>POCKIT · 2026</span></div></div>
+  </section>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<link rel="stylesheet" href="mock.css" />
+<style>
+  body { height: 1200px; overflow: hidden; display: flex; flex-direction: column; background: #FBFBF9; }
+  header { height: 98px; display: flex; align-items: center; justify-content: space-between; padding: 0 72px; border-bottom: 1px solid var(--line); }
+  .brand { display: flex; align-items: center; gap: 12px; font-size: 23px; font-weight: 800; letter-spacing: .08em; }
+  .brand i { width: 13px; height: 13px; background: var(--accent-2); display: block; }
+  nav { display: flex; gap: 38px; font-size: 15.5px; font-weight: 600; color: #3f4348; }
+  nav span:first-child { color: var(--ink); border-bottom: 2px solid var(--accent-2); padding-bottom: 5px; }
+  .hero { display: grid; grid-template-columns: 580px 1fr; gap: 76px; padding: 30px 72px 0; flex: 1; }
+  .eyebrow { display: flex; align-items: center; gap: 14px; color: var(--accent-2); margin-bottom: 30px; }
+  .eyebrow b { width: 28px; height: 1.5px; background: var(--accent-2); display: block; }
+  h1 { font-size: 106px; line-height: 0.9; letter-spacing: -0.055em; font-weight: 800; }
+  h1 .serif { font-weight: 400; letter-spacing: -0.02em; color: var(--accent-2); font-size: 1.06em; }
+  .lead { margin-top: 34px; font-size: 20px; line-height: 1.58; color: var(--muted); max-width: 490px; }
+  .actions { display: flex; align-items: center; gap: 26px; margin-top: 40px; }
+  .textlink { font-weight: 700; font-size: 16px; display: inline-flex; align-items: center; gap: 8px; border-bottom: 1.5px solid var(--ink); padding-bottom: 4px; }
+  .disciplines { margin-top: 54px; border-top: 1px solid var(--line); }
+  .disc { display: flex; align-items: center; gap: 22px; padding: 19px 2px; border-bottom: 1px solid var(--line); }
+  .disc span { font-family: var(--mono); font-size: 12px; color: var(--accent-2); letter-spacing: .1em; }
+  .disc b { font-size: 20px; font-weight: 700; letter-spacing: -0.02em; }
+  .disc small { margin-left: auto; font-size: 13px; color: var(--muted); font-weight: 600; }
+  .disc svg { width: 18px; height: 18px; color: var(--ink); }
+  .visual { position: relative; height: 752px; }
+  .photo { position: absolute; right: 0; top: 0; width: 770px; height: 742px; border-radius: 30px; overflow: hidden; }
+  .photo img { object-position: center 62%; }
+  .mint { position: absolute; left: 44px; top: 46px; width: 168px; height: 168px; border-radius: 26px; background: var(--mint); padding: 20px; display: flex; flex-direction: column; justify-content: space-between; }
+  .mint b { font-family: var(--serif); font-weight: 400; font-size: 58px; line-height: .8; }
+  .mint small { font-family: var(--mono); font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: #2c4a3f; }
+  .featured { position: absolute; left: -18px; bottom: 64px; width: 420px; background: #fff; border-radius: 26px; padding: 24px 26px; display: flex; align-items: center; gap: 20px; box-shadow: 0 34px 64px -32px rgba(23,25,27,.38); border: 1px solid var(--line); }
+  .featured .txt { flex: 1; }
+  .featured .mono { font-size: 11px; color: var(--accent-2); }
+  .featured b { display: block; font-size: 21px; letter-spacing: -0.02em; margin-top: 6px; }
+  .featured span.s { font-size: 14px; color: var(--muted); font-weight: 600; }
+  .featured .arrow { width: 48px; height: 48px; background: var(--accent-2); }
+  .loc { position: absolute; right: 24px; top: 24px; background: rgba(255,255,255,.92); border-radius: 99px; padding: 11px 18px; font-family: var(--mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; }
+  .strip { margin-top: 22px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 25px 72px; display: flex; align-items: center; justify-content: space-between; }
+  .strip span { font-family: var(--mono); font-size: 12.5px; letter-spacing: .16em; text-transform: uppercase; color: #4d5156; }
+  .strip i { color: var(--accent-2); font-style: normal; font-size: 16px; }
+</style>
+</head>
+<body>
+  <header>
+    <div class="brand"><i></i> AKSARA</div>
+    <nav><span>Projects</span><span>Expertise</span><span>Studio</span><span>Insights</span><span>Careers</span></nav>
+    <span class="pill line sm">Start a project
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
+    </span>
+  </header>
+
+  <section class="hero">
+    <div>
+      <div class="eyebrow mono"><b></b> Architecture &amp; engineering</div>
+      <h1>Structure,<br /><span class="serif italic">considered.</span></h1>
+      <p class="lead">We design and engineer buildings that feel effortless to be in — and are built to hold up for decades.</p>
+      <div class="actions">
+        <span class="pill ink">View our projects
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
+        </span>
+        <span class="textlink">Our expertise <span>→</span></span>
+      </div>
+      <div class="disciplines">
+        <div class="disc"><span>01</span><b>Architecture</b><small>Concept to construction</small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+        <div class="disc"><span>02</span><b>Structural engineering</b><small>Clean, buildable systems</small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+        <div class="disc"><span>03</span><b>Design management</b><small>One team, start to finish</small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+      </div>
+    </div>
+
+    <div class="visual">
+      <div class="photo"><img src="assets/arch-arches.jpg" alt="" /><div class="loc">Jakarta — Singapore</div></div>
+      <div class="mint"><b>Aa</b><small>Selected works<br />2016 — 2026</small></div>
+      <div class="featured">
+        <div class="txt"><span class="mono">Featured project</span><b>The Arc Pavilion</b><span class="s">A quiet gallery sequence in East Jakarta</span></div>
+        <span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+      </div>
+    </div>
+  </section>
+
+  <div class="strip">
+    <span>Masterplanning</span><i>✦</i><span>Architecture</span><i>✦</i><span>Interiors</span><i>✦</i><span>Structural engineering</span><i>✦</i><span>Advisory</span>
+  </div>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<link rel="stylesheet" href="mobile.css" />
+<style>
+  body { background: #FBFBF9; }
+  .brand { display: flex; align-items: center; gap: 11px; font-size: 22px; font-weight: 800; letter-spacing: .08em; }
+  .brand i { width: 13px; height: 13px; background: var(--accent-2); display: block; }
+  .hero { padding: 26px 44px 0; }
+  .eyebrow { display: flex; align-items: center; gap: 12px; color: var(--accent-2); margin-bottom: 24px; font-size: 12px; }
+  .eyebrow b { width: 26px; height: 1.5px; background: var(--accent-2); display: block; }
+  h1 { font-size: 92px; line-height: 0.9; letter-spacing: -0.055em; font-weight: 800; }
+  h1 .serif { font-weight: 400; letter-spacing: -0.02em; color: var(--accent-2); font-size: 1.06em; }
+  .lead { margin-top: 26px; font-size: 20px; line-height: 1.55; color: var(--muted); max-width: 600px; }
+  .m-cta-row .pill.ink { padding: 18px 28px; }
+  .visual { position: relative; margin: 34px 44px 0; height: 620px; }
+  .photo { position: absolute; inset: 0 0 0 40px; border-radius: 30px; overflow: hidden; }
+  .photo img { object-position: center 62%; }
+  .mint { position: absolute; left: 0; top: 34px; width: 150px; height: 150px; border-radius: 24px; background: var(--mint); padding: 17px; display: flex; flex-direction: column; justify-content: space-between; z-index: 2; }
+  .mint b { font-family: var(--serif); font-weight: 400; font-size: 48px; line-height: .8; }
+  .mint small { font-family: var(--mono); font-size: 9px; letter-spacing: .13em; text-transform: uppercase; color: #2c4a3f; }
+  .featured { position: absolute; left: 22px; bottom: 30px; right: 30px; background: #fff; border-radius: 24px; padding: 20px 22px; display: flex; align-items: center; gap: 16px; box-shadow: 0 30px 56px -30px rgba(23,25,27,.4); border: 1px solid var(--line); z-index: 2; }
+  .featured .txt { flex: 1; }
+  .featured .mono { font-size: 10px; color: var(--accent-2); }
+  .featured b { display: block; font-size: 21px; letter-spacing: -0.02em; margin-top: 5px; }
+  .featured span.s { font-size: 13.5px; color: var(--muted); font-weight: 600; }
+  .featured .arrow { width: 46px; height: 46px; background: var(--accent-2); }
+  .strip { margin-top: 34px; border-top: 1px solid var(--line); padding: 24px 44px 0; display: grid; grid-template-columns: 1fr 1fr; gap: 16px 30px; }
+  .strip span { font-family: var(--mono); font-size: 12px; letter-spacing: .15em; text-transform: uppercase; color: #4d5156; display: flex; align-items: center; gap: 10px; }
+  .strip span::before { content: "✦"; color: var(--accent-2); font-size: 13px; }
+</style>
+</head>
+<body>
+  <header class="m-top pad">
+    <div class="brand"><i></i> AKSARA</div>
+    <div class="burger"><i></i></div>
+  </header>
+  <section class="hero">
+    <div class="eyebrow mono"><b></b> Architecture &amp; engineering</div>
+    <h1>Structure,<br /><span class="serif italic">considered.</span></h1>
+    <p class="lead">We design and engineer buildings that feel effortless to be in — and are built to hold up for decades.</p>
+    <div class="m-cta-row">
+      <span class="pill ink">View our projects
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+      <span class="textlink">Our expertise →</span>
+    </div>
+  </section>
+  <div class="visual">
+    <div class="photo"><img src="assets/arch-arches.jpg" alt="" /></div>
+    <div class="mint"><b>Aa</b><small>Selected works<br />2016 — 2026</small></div>
+    <div class="featured">
+      <div class="txt"><span class="mono">Featured project</span><b>The Arc Pavilion</b><span class="s">A quiet gallery sequence in East Jakarta</span></div>
+      <span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+    </div>
+  </div>
+  <div class="strip">
+    <span>Architecture</span><span>Structural engineering</span><span>Masterplanning</span><span>Interiors</span>
+  </div>
+</body>
+</html>

@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<link rel="stylesheet" href="mock.css" />
+<style>
+  body { height: 1200px; overflow: hidden; display: flex; flex-direction: column; }
+  .announce { height: 42px; background: var(--ink); color: #fff; display: flex; align-items: center; justify-content: center; gap: 14px; font-family: var(--mono); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; }
+  .announce i { width: 6px; height: 6px; border-radius: 99px; background: var(--mint); }
+  header { height: 88px; display: flex; align-items: center; justify-content: space-between; padding: 0 72px; border-bottom: 1px solid var(--line); }
+  header nav { display: flex; gap: 34px; font-size: 15.5px; font-weight: 600; color: #3f4348; }
+  .logo { font-family: var(--serif); font-size: 34px; letter-spacing: -0.01em; }
+  .logo i { font-style: italic; color: var(--accent-2); }
+  .right { display: flex; align-items: center; gap: 24px; font-size: 15px; font-weight: 600; color: #3f4348; }
+  .hero { display: grid; grid-template-columns: 600px 1fr; gap: 60px; padding: 34px 72px 0; }
+  .eyebrow { display: flex; align-items: center; gap: 12px; color: var(--accent-2); margin-bottom: 26px; }
+  h1 { font-family: var(--serif); font-size: 100px; line-height: 0.94; letter-spacing: -0.025em; font-weight: 400; }
+  h1 i { color: var(--accent-2); }
+  .lead { margin-top: 30px; font-size: 19px; line-height: 1.6; color: var(--muted); max-width: 500px; }
+  .actions { display: flex; align-items: center; gap: 28px; margin-top: 36px; }
+  .textlink { font-weight: 700; font-size: 16px; display: inline-flex; align-items: center; gap: 8px; border-bottom: 1.5px solid var(--ink); padding-bottom: 4px; }
+  .swatches { display: flex; align-items: center; gap: 14px; margin-top: 52px; padding-top: 26px; border-top: 1px solid var(--line); max-width: 520px; font-size: 14px; color: var(--muted); font-weight: 600; }
+  .swatches span { width: 22px; height: 22px; border-radius: 99px; border: 1px solid rgba(23,25,27,.12); }
+  .visual { position: relative; height: 610px; }
+  .visual .main { position: absolute; right: 0; top: 0; width: 748px; height: 590px; border-radius: 32px; overflow: hidden; }
+  .visual .main img { object-position: center 58%; }
+  .chip { position: absolute; top: 26px; right: 26px; background: rgba(255,255,255,.92); backdrop-filter: blur(6px); border-radius: 99px; padding: 12px 18px; font-family: var(--mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; }
+  .card { position: absolute; left: -22px; bottom: 70px; background: #fff; border: 1px solid var(--line); border-radius: 24px; padding: 20px 22px; display: flex; align-items: center; gap: 18px; box-shadow: 0 30px 60px -30px rgba(23,25,27,.35); width: 330px; }
+  .card .thumb { width: 64px; height: 64px; border-radius: 16px; overflow: hidden; flex: none; }
+  .card b { display: block; font-size: 16px; letter-spacing: -0.01em; }
+  .card span { font-size: 13px; color: var(--muted); font-weight: 600; }
+  .mintcard { position: absolute; left: 64px; top: 44px; width: 158px; height: 178px; border-radius: 28px; background: var(--mint); display: flex; flex-direction: column; justify-content: space-between; padding: 20px; box-shadow: 0 22px 40px -24px rgba(23,25,27,.3); }
+  .mintcard b { font-family: var(--serif); font-size: 40px; line-height: .9; font-weight: 400; }
+  .mintcard small { font-family: var(--mono); font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: #2f4a40; }
+  .products { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; padding: 40px 72px 0; }
+  .product .pic { height: 200px; border-radius: 22px; overflow: hidden; background: var(--mist); position: relative; }
+  .product .pic img { transition: none; }
+  .product .tag { position: absolute; left: 14px; top: 14px; background: #fff; border-radius: 99px; padding: 7px 12px; font-family: var(--mono); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; }
+  .product .row { display: flex; justify-content: space-between; align-items: baseline; margin-top: 16px; }
+  .product b { font-size: 18px; letter-spacing: -0.02em; }
+  .product .price { font-size: 16px; font-weight: 700; }
+  .product small { display: block; margin-top: 5px; font-size: 13.5px; color: var(--muted); font-weight: 600; }
+  .all { border-radius: 22px; background: #E8F3EE; padding: 26px; display: flex; flex-direction: column; justify-content: space-between; min-height: 268px; border: 1px solid #d6ebe2; }
+  .all .mono { color: #2f5d4d; font-size: 11px; }
+  .all h3 { font-family: var(--serif); font-weight: 400; font-size: 42px; line-height: 1; letter-spacing: -0.02em; }
+  .all .go { display: flex; justify-content: space-between; align-items: center; font-weight: 700; font-size: 15px; }
+  .all .go .arrow { background: var(--ink); }
+</style>
+</head>
+<body>
+  <div class="announce"><span>Complimentary shipping on orders over Rp 1.500.000</span><i></i><span>Crafted in small batches</span></div>
+  <header>
+    <nav><span>Shop</span><span>Collections</span><span>Journal</span><span>Stockists</span></nav>
+    <div class="logo">Tanah <i>&amp;</i> Clay</div>
+    <div class="right"><span>Search</span><span class="pill line sm">Cart · 0</span></div>
+  </header>
+
+  <section class="hero">
+    <div>
+      <div class="eyebrow mono"><span class="dot"></span> Handmade in Yogyakarta</div>
+      <h1>Objects made <i>slowly,</i> for rooms lived in.</h1>
+      <p class="lead">A small collection of stoneware for the table and the home — thrown, glazed, and finished by hand, one batch at a time.</p>
+      <div class="actions">
+        <span class="pill blue">Shop the collection
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
+        </span>
+        <span class="textlink">Our story <span>→</span></span>
+      </div>
+      <div class="swatches">
+        <span style="background:#e7dccb"></span><span style="background:#b8e2d0"></span><span style="background:#2c2f33"></span>
+        Stoneware · Food safe · Dishwasher friendly
+      </div>
+    </div>
+
+    <div class="visual">
+      <div class="main"><img src="assets/ceramics-cups.jpg" alt="" />
+        <div class="chip">Spring tableware — 12 pieces</div>
+      </div>
+      <div class="mintcard"><b>Made<br />by hand</b><small>Batch No. 024</small></div>
+      <div class="card">
+        <div class="thumb"><img src="assets/ceramics-vase.jpg" alt="" /></div>
+        <div><b>New: The Luna Vase</b><span>Wheel-thrown, matte cream</span></div>
+        <span class="arrow blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="products">
+    <div class="product">
+      <div class="pic"><img src="assets/ceramics-vase.jpg" alt="" style="object-position:center 62%" /><span class="tag">New</span></div>
+      <div class="row"><b>Luna Vase</b><span class="price">Rp 420.000</span></div>
+      <small>Matte cream stoneware · 32 cm</small>
+    </div>
+    <div class="product">
+      <div class="pic"><img src="assets/ceramics-plates.jpg" alt="" /></div>
+      <div class="row"><b>Ripple Plates</b><span class="price">Rp 380.000</span></div>
+      <small>Set of four · Glazed ash blue</small>
+    </div>
+    <div class="product">
+      <div class="pic"><img src="assets/ceramics-bottles.jpg" alt="" /></div>
+      <div class="row"><b>Stoneware Bottles</b><span class="price">Rp 540.000</span></div>
+      <small>Pair · Sand &amp; slate glaze</small>
+    </div>
+    <div class="all">
+      <span class="mono">48 pieces in stock</span>
+      <h3>Browse the full collection</h3>
+      <div class="go"><span>Shop all</span><span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+    </div>
+  </section>
+</body>
+</html>

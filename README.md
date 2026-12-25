@@ -2,7 +2,7 @@
 
 A production-ready portfolio for **Ibrahim Aufa**, a freelance web developer based in Indonesia. Bright, editorial, Swiss-inspired design with restrained motion, a filterable work gallery, full case studies, transparent service pricing and a contact form with real server-side delivery.
 
-Built with **Next.js 16 (App Router)**, **React 19**, **TypeScript**, **Tailwind CSS v4**, **Motion**, **GSAP**, **Lenis** and **Lucide**.
+Built with **Next.js 16 (App Router)**, **React 19**, **TypeScript**, **Tailwind CSS v4**, **Motion**, **GSAP**, **Lenis** and **Lucide**. The public site is bilingual (English at `/`, Indonesian at `/id`), has a light/dark palette inversion, and includes a password-protected admin dashboard backed by Supabase for work/case studies and blog posts.
 
 ---
 
@@ -30,9 +30,14 @@ Node 20.9+ is recommended. The contact form works out of the box for review, but
 | `/work` | Asymmetrical, masonry-inspired gallery with category filters, hover zoom/overlay, Live Website + View Details actions. |
 | `/services` | Starter / Professional / Premium packages, comparison table, add-ons, timeline, FAQ accordion, custom-project CTA. |
 | `/contact` | Project enquiry form with validation, availability sidebar, contact channels, closing statement. |
-| `not-found` | Custom 404. |
-| `/sitemap.xml`, `/robots.txt` | Generated from `data/site-config.ts`. `robots.txt` disallows `/api/`. |
+| `/blog` | Published blog articles from Supabase (or the three built-in starter posts when Supabase is not configured). |
+| `/blog/[slug]` | Article page with Markdown-ish body rendering, tags, cover, related CTA and prev/next metadata. |
+| `not-found` | Localized custom 404 with `noindex`. |
+| `/id/...` | Indonesian versions of every public page. `/en/...` permanently redirects to the canonical root URL. |
+| `/admin`, `/admin/login` | Password-protected content dashboard (English-only, `noindex`, excluded from locale routing). |
+| `/sitemap.xml`, `/robots.txt` | Localized URLs with `hreflang` alternates, published projects and blog posts. `robots.txt` disallows `/admin` and `/api/`. |
 | `/api/contact` | `GET` delivery status, `POST` enquiry (see below). |
+| `/api/admin/upload` | Authenticated image upload to the Supabase `portfolio-media` bucket. |
 
 ---
 
@@ -40,15 +45,12 @@ Node 20.9+ is recommended. The contact form works out of the box for review, but
 
 ```
 app/
-  layout.tsx              fonts, global metadata, JSON-LD, preloader, cursor, nav, footer
-  template.tsx            route-change fade + curtain
-  page.tsx                About / home
-  case-studies/           index + [slug] detail
-  work/                   gallery
-  services/               packages, comparison, add-ons, timeline, FAQ
-  contact/                contact page
+  (site)/[lang]/          localized public pages: home, work, case-studies, blog, services, contact, 404
+  admin/                  login + dashboard (overview, projects, blog), server actions, noindex
   api/contact/route.ts    delivery endpoint (Resend or webhook)
-  sitemap.ts, robots.ts, not-found.tsx, icon.svg, globals.css
+  api/admin/upload/       authenticated Supabase Storage upload
+  sitemap.ts, robots.ts, icon.svg, globals.css
+proxy.ts                  locale rewrite/redirect + admin session guard
 components/
   layout/                 Footer, BackToTop
   navigation/             Navbar, Logo
@@ -60,7 +62,10 @@ components/
   ui/                     Button, DisabledAction, Frames, SectionLabel, Accordion, CtaPanel, BrandIcons, PageHero
 data/
   site-config.ts          name, role, URL, email, socials, nav, availability
-  projects.ts             case studies + gallery entries (single source of truth)
+  projects.ts             seed case studies + gallery entries (also fallback when Supabase is unset)
+  projects.id.ts          Indonesian seed project copy
+  blog.ts                 seed blog posts (EN/ID, fallback when Supabase is unset)
+  i18n/                   en.ts / id.ts dictionaries for all UI and metadata copy
   services.ts             packages, comparison, add-ons, timeline, FAQs
   skills.ts               skills, tech stack, process
 lib/
@@ -108,6 +113,33 @@ Each project powers `/case-studies`, `/case-studies/[slug]`, `/work` and the hom
 
 ### Images
 Project images live in `public/images/projects/` as `<visual>.jpg` (2000×1500 desktop) and `<visual>-mobile.jpg` (1170×2532). Replace them with real screenshots of the same names, or point `cover` / `desktopImage` / `mobileImage` at new files.
+
+---
+
+## Bilingual site, theme & admin CMS
+
+- **Languages:** English is the default at `/`; Indonesian lives under `/id/...`. `proxy.ts` rewrites unprefixed pages to the internal `/en/...` tree, redirects `/en/...` to the canonical root URL, and leaves `/admin` and `/api` untouched. Every page, metadata block, sitemap entry and JSON-LD block is localized. The navbar language toggle preserves the current page.
+- **Dark mode:** `data-theme="dark"` on `<html>` inverts the palette tokens (Warm Ivory ↔ Charcoal, Soft Lime accent). The choice is saved in `localStorage` under `ibraf-theme` and applied before paint to avoid a flash.
+- **Admin:** `/admin/login` uses `ADMIN_PASSWORD` and an HMAC-signed, `HttpOnly`, `Secure`, `SameSite=Lax` session cookie signed with `ADMIN_SESSION_SECRET` (16+ characters). Login attempts are rate-limited (5 failures per 10 minutes per IP, in-memory). Every admin page and server action re-checks the session.
+- **One shared project model:** Work and Case Studies both read/write the same `projects` table. Each project has English fields plus optional Indonesian overrides; blank Indonesian fields fall back to English. Draft projects are hidden from public pages. Blog posts use the same pattern (`blog_posts`).
+- **Storage:** cover/desktop/mobile images upload through the authenticated `/api/admin/upload` handler to the public `portfolio-media` bucket. `next/image` allows `https://**.supabase.co/**` plus the configured `NEXT_PUBLIC_SUPABASE_URL` origin (set it at build time when using a custom/self-hosted Supabase domain).
+- **Cache refresh:** mutations call `updateTag("projects" | "blog")` and revalidate the affected localized paths plus `/sitemap.xml`. Under Next.js Cache Components, a page built before the change can be served stale once while it refreshes, so the next request shows fresh content.
+
+### Supabase setup
+
+1. Create a Supabase project.
+2. Run `supabase/migrations/0001_init.sql` in the SQL editor (schema, triggers, RLS policies, `portfolio-media` bucket).
+3. Copy `.env.example` to `.env.local` and fill in:
+
+```bash
+NEXT_PUBLIC_SUPABASE_URL=https://<project-ref>.supabase.co
+NEXT_PUBLIC_SUPABASE_ANON_KEY=...
+SUPABASE_SERVICE_ROLE_KEY=...
+ADMIN_PASSWORD=...
+ADMIN_SESSION_SECRET=...   # e.g. openssl rand -hex 32
+```
+
+When Supabase is **not** configured, the public site uses the built-in seed projects and starter blog posts, and `/admin` stays locked with a setup notice. When Supabase **is** configured, public pages read from the database; an empty database shows empty states instead of the seeds, so create/publish content via `/admin`.
 
 ---
 
@@ -209,12 +241,12 @@ The webhook receives a `POST` with:
 
 ## SEO & performance
 
-- Per-page `metadata` (title template, description, canonical, Open Graph, Twitter card) built on `site.url` and `public/og.jpg`.
-- JSON-LD `Person`/`WebSite` in `app/layout.tsx`.
-- `app/sitemap.ts` lists all static pages plus every case-study slug, with `lastModified` from `site.contentUpdated`; `app/robots.ts` points to the sitemap and disallows `/api/`.
+- Per-page localized `metadata` (title, description, canonical, `hreflang` en/id/x-default alternates, Open Graph, Twitter card) built on `site.url` and `public/og.jpg`.
+- JSON-LD `Person`/`WebSite` in `app/(site)/[lang]/layout.tsx`.
+- `app/sitemap.ts` lists every static page, project slug and published blog slug in both languages with `hreflang` alternates and `lastModified` from `site.contentUpdated`; `app/robots.ts` points to the sitemap and disallows `/admin` and `/api/`.
 - `next/image` with explicit sizes, responsive `srcset`, lazy loading by default and `preload` only on the hero visual; local images are optimised by Next.js.
 - Fonts loaded via `next/font/google` (Instrument Serif, Manrope, JetBrains Mono) with `display: swap`.
-- Static prerendering for every page; only `/api/contact` is dynamic. Project mockups are pre-sized JPGs produced offline.
+- Public pages use Next.js cached/partial prerendering with tag revalidation after admin changes; dynamic project/blog routes and 404s stream on demand. Project mockups are pre-sized JPGs produced offline.
 
 ---
 
@@ -237,7 +269,8 @@ python3 design/render_og.py                 # design/og-card.html → public/og.
 1. Set `site.url` to the final domain in `data/site-config.ts`.
 2. Fill in real email/social links, prices and project entries (replace the sample notices as described above).
 3. Add the Resend or webhook variables to your host's environment settings (`.env.local` is git-ignored).
-4. `npm run build && npm run start`, or deploy to Vercel/Netlify/any Node host that supports Next.js 16. No database or extra services are required beyond the optional email/webhook provider.
-5. If you change the domain, update any platform-level redirects and verify the OG card at your live URL (`/og.jpg`).
+4. For the admin dashboard, add `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `ADMIN_PASSWORD` and `ADMIN_SESSION_SECRET`, and run `supabase/migrations/0001_init.sql` in Supabase.
+5. `npm run build && npm run start`, or deploy to Vercel/Netlify/any Node host that supports Next.js 16. Set the Supabase URL at build time so `next/image` allows that media origin; hosted `*.supabase.co` projects work automatically.
+6. If you change the domain, update any platform-level redirects and verify the OG card at your live URL (`/og.jpg`).
 # portofolio
 # portofolio

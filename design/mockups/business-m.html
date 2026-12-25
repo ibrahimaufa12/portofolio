@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<link rel="stylesheet" href="mobile.css" />
+<style>
+  body { display: flex; flex-direction: column; }
+  .brand { display: flex; align-items: center; gap: 12px; font-size: 22px; font-weight: 800; letter-spacing: -0.03em; }
+  .brand i { width: 40px; height: 40px; border-radius: 12px; background: var(--ink); color: #fff; display: grid; place-items: center; font-family: var(--serif); font-size: 27px; font-style: italic; font-weight: 400; }
+  .hero { padding-top: 18px; }
+  h1 { font-size: 72px; line-height: 0.96; letter-spacing: -0.05em; font-weight: 800; }
+  h1 .serif { font-size: 1.03em; color: var(--accent-2); letter-spacing: -0.02em; }
+  .lead { margin-top: 24px; font-size: 20px; line-height: 1.55; color: var(--muted); max-width: 600px; }
+  .visual { position: relative; margin: 34px 44px 0; height: 600px; }
+  .mint { position: absolute; right: -44px; top: -16px; width: 280px; height: 280px; border-radius: 34px; background: var(--mint); }
+  .photo { position: absolute; left: 0; top: 18px; width: 640px; height: 500px; border-radius: 32px; overflow: hidden; box-shadow: 0 34px 60px -34px rgba(23,25,27,.4); }
+  .photo img { object-position: center 62%; }
+  .badge { position: absolute; right: -12px; top: 52px; background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 15px 18px; display: flex; align-items: center; gap: 12px; box-shadow: 0 22px 44px -24px rgba(23,25,27,.3); }
+  .badge .num { font-family: var(--serif); font-size: 36px; line-height: 1; color: var(--accent-2); }
+  .badge b { display: block; font-size: 14px; }
+  .badge span { font-size: 12px; color: var(--muted); }
+  .float { position: absolute; left: 0; bottom: 0; width: 360px; background: var(--ink); color: #fff; border-radius: 24px; padding: 22px 24px; box-shadow: 0 28px 54px -26px rgba(23,25,27,.55); }
+  .float .mono { color: rgba(255,255,255,.55); font-size: 10px; }
+  .float p { font-size: 19px; line-height: 1.35; font-weight: 600; margin-top: 8px; letter-spacing: -0.01em; }
+  .services { margin: 34px 44px 0; border-top: 1px solid var(--line); }
+  .service { display: flex; gap: 20px; padding: 22px 0; border-bottom: 1px solid var(--line); align-items: baseline; }
+  .service .idx { font-family: var(--mono); font-size: 12px; color: var(--accent-2); }
+  .service b { font-size: 21px; letter-spacing: -0.02em; }
+</style>
+</head>
+<body>
+  <header class="m-top pad">
+    <div class="brand"><i>M</i> Marlow &amp; Co.</div>
+    <div class="burger"><i></i></div>
+  </header>
+  <section class="hero pad">
+    <div class="m-eyebrow mono"><span class="dot"></span> Strategy &amp; growth advisory</div>
+    <h1>Clear thinking for your <span class="serif italic">next stage</span> of growth.</h1>
+    <p class="lead">Marlow &amp; Co. helps founders and leadership teams turn a complicated decision into a plan they can actually run.</p>
+    <div class="m-cta-row">
+      <span class="pill blue">Book a consultation
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+      <span class="textlink">How we work →</span>
+    </div>
+  </section>
+  <div class="visual">
+    <div class="mint"></div>
+    <div class="photo"><img src="assets/office-desk.jpg" alt="" /></div>
+    <div class="badge"><span class="num">01</span><div><b>Growth strategy</b><span>Positioning, pricing, priorities</span></div></div>
+    <div class="float"><div class="mono">Engagement snapshot</div><p>A six-week review that ends with a plan, not a deck.</p></div>
+  </div>
+  <section class="services">
+    <div class="service"><span class="idx">01</span><b>Strategy &amp; positioning</b></div>
+    <div class="service"><span class="idx">02</span><b>Operating models</b></div>
+    <div class="service"><span class="idx">03</span><b>Market entry</b></div>
+  </section>
+</body>
+</html>

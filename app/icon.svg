@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="IBRAF">
+  <rect width="64" height="64" rx="15" fill="#242729"/>
+  <g transform="translate(15.2 14.2) scale(0.089)">
+    <g fill="#C4F36B">
+      <path d="M127 102 L127 159 L64 196 L64 139 Z"/>
+      <path d="M137 223 L185 251 L127 283 L79 256 Z"/>
+      <path d="M248 286 L317 325 L317 399 L184 323 Z"/>
+    </g>
+    <g fill="#F3F0E8">
+      <path d="M64 73 L190.5 1 L317 73 L317 140.3 L190.5 68 L64 140.3 Z"/>
+      <path d="M317 140 L380 176 L380 363 L317 400 Z"/>
+      <path d="M1 234 L190.5 126 L267 170 L267 237 L190.5 193 L1 300 Z"/>
+      <path d="M184 251 L249 285 L64 394 L1 358 Z"/>
+    </g>
+  </g>
+</svg>

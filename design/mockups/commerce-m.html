@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<link rel="stylesheet" href="mobile.css" />
+<style>
+  .announce { height: 46px; background: var(--ink); color: #fff; display: flex; align-items: center; justify-content: center; font-family: var(--mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; gap: 10px; }
+  .announce i { width: 6px; height: 6px; border-radius: 99px; background: var(--mint); }
+  header { height: 92px; display: flex; align-items: center; justify-content: space-between; padding: 0 44px; border-bottom: 1px solid var(--line); }
+  .logo { font-family: var(--serif); font-size: 34px; }
+  .logo i { font-style: italic; color: var(--accent-2); }
+  .cart { position: relative; width: 52px; height: 52px; border-radius: 99px; border: 1px solid var(--line-2); display: grid; place-items: center; }
+  .cart b { position: absolute; right: -2px; top: -2px; width: 22px; height: 22px; border-radius: 99px; background: var(--accent-2); color: #fff; font-size: 11px; display: grid; place-items: center; }
+  .hero { padding: 34px 44px 0; }
+  .hero .m-eyebrow { margin-bottom: 18px; font-size: 12px; }
+  h1 { font-family: var(--serif); font-size: 78px; line-height: 0.93; letter-spacing: -0.025em; font-weight: 400; }
+  h1 i { color: var(--accent-2); }
+  .lead { margin-top: 22px; font-size: 18.5px; line-height: 1.6; color: var(--muted); }
+  .m-cta-row { margin-top: 28px; }
+  .visual { position: relative; margin: 24px 44px 0; height: 470px; }
+  .main { position: absolute; inset: 0 0 0 56px; border-radius: 30px; overflow: hidden; }
+  .main img { object-position: center 58%; }
+  .chip { position: absolute; top: 20px; right: 20px; background: rgba(255,255,255,.94); border-radius: 99px; padding: 10px 15px; font-family: var(--mono); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; }
+  .mint { position: absolute; left: 0; top: 26px; width: 140px; height: 158px; border-radius: 24px; background: var(--mint); padding: 16px; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 22px 40px -24px rgba(23,25,27,.3); }
+  .mint b { font-family: var(--serif); font-weight: 400; font-size: 34px; line-height: .9; }
+  .mint small { font-family: var(--mono); font-size: 9px; letter-spacing: .12em; text-transform: uppercase; color: #2f4a40; }
+  .products { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; padding: 26px 44px 0; }
+  .product .pic { height: 186px; border-radius: 22px; overflow: hidden; background: var(--mist); position: relative; }
+  .product .tag { position: absolute; left: 12px; top: 12px; background: #fff; border-radius: 99px; padding: 6px 11px; font-family: var(--mono); font-size: 9.5px; letter-spacing: .12em; text-transform: uppercase; }
+  .product .row { display: flex; justify-content: space-between; align-items: baseline; margin-top: 13px; }
+  .product b { font-size: 18px; letter-spacing: -0.02em; }
+  .product .price { font-size: 15px; font-weight: 700; }
+  .product small { display: block; margin-top: 4px; font-size: 13px; color: var(--muted); font-weight: 600; }
+</style>
+</head>
+<body>
+  <div class="announce"><span>Free shipping over Rp 1.500.000</span><i></i><span>Small batches</span></div>
+  <header>
+    <div class="burger" style="border:0;padding:0;display:grid;place-items:center"><i></i></div>
+    <div class="logo">Tanah <i>&amp;</i> Clay</div>
+    <div class="cart"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#17191b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12l-1 12H7z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg><b>2</b></div>
+  </header>
+  <section class="hero">
+    <div class="m-eyebrow mono"><span class="dot"></span> Handmade in Yogyakarta</div>
+    <h1>Objects made <i>slowly,</i> for rooms lived in.</h1>
+    <p class="lead">A small collection of stoneware for the table and the home — thrown, glazed, and finished by hand, one batch at a time.</p>
+    <div class="m-cta-row">
+      <span class="pill blue">Shop the collection
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+      <span class="textlink">Our story →</span>
+    </div>
+  </section>
+  <div class="visual">
+    <div class="main"><img src="assets/ceramics-cups.jpg" alt="" /><div class="chip">Spring tableware — 12 pieces</div></div>
+    <div class="mint"><b>Made<br />by hand</b><small>Batch 024</small></div>
+  </div>
+  <section class="products">
+    <div class="product"><div class="pic"><img src="assets/ceramics-vase.jpg" alt="" style="object-position:center 62%" /><span class="tag">New</span></div><div class="row"><b>Luna Vase</b><span class="price">Rp 420.000</span></div><small>Matte cream stoneware</small></div>
+    <div class="product"><div class="pic"><img src="assets/ceramics-plates.jpg" alt="" /></div><div class="row"><b>Ripple Plates</b><span class="price">Rp 380.000</span></div><small>Set of four · Ash blue</small></div>
+  </section>
+</body>
+</html>

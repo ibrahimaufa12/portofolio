@@ -1,26 +1,532 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* ------------------------------------------------------------------ */
+/*  Design tokens                                                      */
+/*  Brand palette: Warm Ivory / Soft Lime / Charcoal / Pure White      */
+/* ------------------------------------------------------------------ */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light;
+
+  /* 65% — warm ivory + pure white */
+  --c-paper: #f3f0e8;
+  --c-mist: #eae6db;
+  --c-surface: #ffffff;
+
+  /* 20% — charcoal */
+  --c-ink: #242729;
+  --c-ink-soft: #34383b;
+  --c-muted: #5f6468;
+  --c-faint: #858a8d;
+  --c-line: #dcd7ca;
+  --c-line-strong: #c8c2b2;
+
+  /* 15% — soft lime (+ readable olive for text accents) */
+  --c-accent: #c4f36b;
+  --c-accent-strong: #5b7614;
+  --c-accent-deep: #3f520f;
+  --c-accent-hover: #b2e455;
+  --c-mint: #c4f36b;
+  --c-mint-soft: #eaf6d2;
+  --c-mint-deep: #4a6410;
+
+  --c-amber: #946a15;
+  --c-amber-soft: #f7f1df;
+
+  /* Fixed brand anchors — these never flip in dark mode */
+  --c-charcoal: #242729;
+  --c-ivory: #f3f0e8;
+  --c-lime: #c4f36b;
+  --c-lime-soft: #eaf6d2;
+
+  /* Brand mark extruded-face default shade */
+  --logo-shade: #e7e8ec;
+
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-quint: cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --c-paper: #181a1c;
+  --c-mist: #202326;
+  --c-surface: #24272a;
+
+  --c-ink: #f3f0e8;
+  --c-ink-soft: #e6e2d8;
+  --c-muted: #a8acaf;
+  --c-faint: #7c8185;
+  --c-line: #34383b;
+  --c-line-strong: #484c50;
+
+  --c-accent: #c4f36b;
+  --c-accent-strong: #c4f36b;
+  --c-accent-deep: #d7f7a0;
+  --c-accent-hover: #d2f68c;
+  --c-mint: #c4f36b;
+  --c-mint-soft: #2a3318;
+  --c-mint-deep: #c4f36b;
+
+  --c-amber: #e2b45c;
+  --c-amber-soft: #332b1b;
+
+  --logo-shade: rgba(243, 240, 232, 0.32);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-paper: var(--c-paper);
+  --color-mist: var(--c-mist);
+  --color-surface: var(--c-surface);
+  --color-ink: var(--c-ink);
+  --color-ink-soft: var(--c-ink-soft);
+  --color-muted: var(--c-muted);
+  --color-faint: var(--c-faint);
+  --color-line: var(--c-line);
+  --color-line-strong: var(--c-line-strong);
+  --color-accent: var(--c-accent);
+  --color-accent-strong: var(--c-accent-strong);
+  --color-accent-deep: var(--c-accent-deep);
+  --color-accent-hover: var(--c-accent-hover);
+  --color-mint: var(--c-mint);
+  --color-mint-soft: var(--c-mint-soft);
+  --color-mint-deep: var(--c-mint-deep);
+  --color-amber: var(--c-amber);
+  --color-amber-soft: var(--c-amber-soft);
+  --color-charcoal: var(--c-charcoal);
+  --color-ivory: var(--c-ivory);
+  --color-lime: var(--c-lime);
+  --color-lime-soft: var(--c-lime-soft);
+
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", sans-serif;
+  --font-serif: var(--font-instrument), ui-serif, Georgia, "Times New Roman",
+    serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, Menlo,
+    monospace;
+
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-quint: cubic-bezier(0.76, 0, 0.24, 1);
+
+  --animate-marquee: marquee 40s linear infinite;
+  --animate-status: status 2.6s ease-in-out infinite;
+  --animate-spin-slow: spin 22s linear infinite;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@keyframes marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@keyframes status {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--c-mint-deep) 45%, transparent);
+  }
+  55% {
+    box-shadow: 0 0 0 6px color-mix(in srgb, var(--c-mint-deep) 0%, transparent);
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/*  Base                                                               */
+/* ------------------------------------------------------------------ */
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--c-paper);
+    color: var(--c-ink);
+    font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+    font-synthesis-weight: none;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background: var(--c-lime);
+    color: var(--c-charcoal);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--c-accent-strong);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  html {
+    background-color: var(--c-paper);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html.theme-transition,
+    html.theme-transition *,
+    html.theme-transition *::before,
+    html.theme-transition *::after {
+      transition:
+        background-color 0.4s var(--ease-expo),
+        border-color 0.4s var(--ease-expo),
+        color 0.4s var(--ease-expo),
+        fill 0.4s var(--ease-expo) !important;
+    }
+  }
+
+  [id] {
+    scroll-margin-top: 6.5rem;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  a,
+  button,
+  [role="button"] {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  img,
+  svg {
+    flex: none;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/*  Components / utilities                                             */
+/* ------------------------------------------------------------------ */
+
+@layer components {
+  .container-page {
+    width: 100%;
+    max-width: 1440px;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+
+  @media (min-width: 640px) {
+    .container-page {
+      padding-inline: 2rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .container-page {
+      padding-inline: 3rem;
+    }
+  }
+
+  .container-narrow {
+    width: 100%;
+    max-width: 1120px;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+
+  @media (min-width: 640px) {
+    .container-narrow {
+      padding-inline: 2rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .container-narrow {
+      padding-inline: 3rem;
+    }
+  }
+
+  .eyebrow {
+    font-family: var(--font-mono), ui-monospace, monospace;
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    line-height: 1.4;
+  }
+
+  @media (min-width: 640px) {
+    .eyebrow {
+      font-size: 0.75rem;
+    }
+  }
+
+  .display {
+    font-family: var(--font-serif), ui-serif, Georgia, serif;
+    font-weight: 400;
+    letter-spacing: -0.025em;
+    line-height: 0.95;
+  }
+
+  .u-line {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-repeat: no-repeat;
+    background-position: 0 100%;
+    background-size: 0% 1.5px;
+    padding-bottom: 2px;
+    transition: background-size 0.5s var(--ease-expo);
+  }
+
+  .u-line:hover,
+  .u-line:focus-visible {
+    background-size: 100% 1.5px;
+  }
+
+  .bg-dotgrid {
+    background-image: radial-gradient(
+      color-mix(in srgb, var(--c-ink) 16%, transparent) 1px,
+      transparent 1px
+    );
+    background-size: 22px 22px;
+  }
+
+  .bg-dotgrid-charcoal {
+    background-image: radial-gradient(
+      rgba(36, 39, 41, 0.16) 1px,
+      transparent 1px
+    );
+    background-size: 22px 22px;
+  }
+
+  .bg-dotgrid-light {
+    background-image: radial-gradient(
+      rgba(255, 255, 255, 0.16) 1px,
+      transparent 1px
+    );
+    background-size: 22px 22px;
+  }
+
+  .bg-dotgrid-blue {
+    background-image: radial-gradient(
+      color-mix(in srgb, var(--c-accent-strong) 32%, transparent) 1px,
+      transparent 1px
+    );
+    background-size: 22px 22px;
+  }
+
+  /* Brand mark shading: charcoal/ink layers inherit `currentColor`, the
+     extruded layers use the inherited `--logo-shade` token (overridable per
+     instance with Tailwind arbitrary properties). */
+  .logo-mark-shade {
+    fill: var(--logo-shade);
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .skip-link {
+    position: fixed;
+    top: 0.75rem;
+    left: 0.75rem;
+    z-index: 200;
+    transform: translateY(-160%);
+    border-radius: 999px;
+    background: var(--c-ink);
+    color: var(--c-paper);
+    padding: 0.75rem 1.25rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    transition: transform 0.3s var(--ease-expo);
+  }
+
+  .skip-link:focus {
+    transform: translateY(0);
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/*  Lenis smooth scroll                                                */
+/* ------------------------------------------------------------------ */
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Marquee                                                            */
+/* ------------------------------------------------------------------ */
+
+.marquee-track {
+  animation: marquee var(--marquee-duration, 40s) linear infinite;
+}
+
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Preloader (shown only when the inline script adds .intro-pending)  */
+/* ------------------------------------------------------------------ */
+
+.intro-preloader {
+  display: none;
+}
+
+html.intro-pending .intro-preloader {
+  display: flex;
+}
+
+html.intro-pending,
+html.intro-pending body {
+  overflow: hidden;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Custom cursor                                                      */
+/* ------------------------------------------------------------------ */
+
+.cursor-dot,
+.cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0;
+  will-change: transform;
+  transition: opacity 0.25s ease;
+}
+
+.cursor-ready .cursor-dot,
+.cursor-ready .cursor-ring {
+  opacity: 1;
+}
+
+.cursor-dot {
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
+  border-radius: 999px;
+  background: var(--c-lime);
+}
+
+.cursor-ring {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  margin: -19px 0 0 -19px;
+  border-radius: 999px;
+  border: 1.5px solid color-mix(in srgb, var(--c-ink) 32%, transparent);
+  transition:
+    width 0.3s var(--ease-expo),
+    height 0.3s var(--ease-expo),
+    margin 0.3s var(--ease-expo),
+    background-color 0.3s ease,
+    border-color 0.3s ease,
+    opacity 0.25s ease;
+}
+
+.cursor-ring[data-mode="hover"] {
+  width: 58px;
+  height: 58px;
+  margin: -29px 0 0 -29px;
+  border-color: var(--c-accent-strong);
+  background: color-mix(in srgb, var(--c-lime) 22%, transparent);
+}
+
+.cursor-ring[data-mode="label"] {
+  width: 88px;
+  height: 88px;
+  margin: -44px 0 0 -44px;
+  border-color: transparent;
+  background: var(--c-accent-strong);
+}
+
+.cursor-label {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.625rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--c-charcoal);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  white-space: nowrap;
+}
+
+.cursor-ring[data-mode="label"] .cursor-label {
+  opacity: 1;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  html.has-cursor,
+  html.has-cursor * {
+    cursor: none !important;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/*  Reduced motion                                                     */
+/* ------------------------------------------------------------------ */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .marquee-track {
+    animation: none !important;
+    transform: none !important;
+  }
+
+  .cursor-dot,
+  .cursor-ring {
+    display: none !important;
+  }
 }

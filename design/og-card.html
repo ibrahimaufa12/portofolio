@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>IBRAF — Open Graph card</title>
+<link rel="stylesheet" href="mockups/assets/fonts/local-fonts.css" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1200px; height: 630px; overflow: hidden; background: #F3F0E8; color: #242729; font-family: 'Manrope', sans-serif; }
+  .card {
+    position: relative; width: 1200px; height: 630px; overflow: hidden;
+    background: #F3F0E8; padding: 46px 56px 42px; display: flex; flex-direction: column;
+  }
+  .dots {
+    position: absolute; right: -10px; top: 150px; width: 470px; height: 470px; border-radius: 50%;
+    background-image: radial-gradient(rgba(36, 39, 41, 0.2) 1.4px, transparent 1.4px);
+    background-size: 22px 22px;
+  }
+  .top { position: relative; display: flex; align-items: center; justify-content: space-between; z-index: 2; }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .mark { width: 42px; height: 44px; color: #242729; }
+  .mark svg { width: 100%; height: 100%; display: block; }
+  .word { font-weight: 800; font-size: 24px; letter-spacing: -0.045em; }
+  .eyebrow { font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: #5F6468; display: flex; align-items: center; gap: 12px; }
+  .eyebrow::before { content: ""; width: 30px; height: 1px; background: #5B7614; display: inline-block; }
+  .main { position: relative; z-index: 2; flex: 1; display: flex; align-items: center; justify-content: space-between; gap: 30px; }
+  h1 { font-size: 118px; line-height: 0.9; letter-spacing: -0.055em; font-weight: 800; margin-top: 22px; }
+  h1 em { font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; color: #5B7614; letter-spacing: -0.03em; font-size: 1.08em; }
+  .sub { margin-top: 26px; font-size: 20.5px; line-height: 1.5; color: #4f5457; white-space: nowrap; font-weight: 500; }
+  .tags { margin-top: 26px; display: flex; gap: 9px; flex-wrap: wrap; }
+  .tag { border: 1px solid rgba(36, 39, 41, 0.12); border-radius: 999px; padding: 8px 15px; font-size: 14px; font-weight: 600; color: rgba(36, 39, 41, 0.8); background: #fff; }
+  .tag.dark { background: #242729; color: #F3F0E8; border-color: #242729; }
+  .art { position: relative; width: 400px; height: 390px; flex: none; }
+  .lime { position: absolute; right: -4px; top: 18px; width: 300px; height: 300px; border-radius: 54px; background: #C4F36B; }
+  .mark-bg { position: absolute; left: -22px; top: -10px; width: 150px; height: 158px; color: #242729; opacity: 0.12; transform: rotate(-8deg); }
+  .mark-bg svg { width: 100%; height: 100%; }
+  .frame {
+    position: absolute; right: 34px; top: 54px; width: 330px; border-radius: 24px; background: #fff; border: 1px solid rgba(36, 39, 41, 0.1);
+    padding: 9px; box-shadow: 0 44px 80px -44px rgba(36, 39, 41, 0.45); transform: rotate(-3.2deg);
+  }
+  .bar { display: flex; align-items: center; gap: 6px; padding: 5px 6px 9px; }
+  .bar i { width: 9px; height: 9px; border-radius: 99px; display: block; }
+  .bar .addr { margin-left: 6px; flex: 1; background: #EAE6DB; border-radius: 99px; font-family: 'JetBrains Mono', monospace; font-size: 9px; color: #5F6468; padding: 4px 10px; }
+  .shot { width: 100%; aspect-ratio: 4 / 3; border-radius: 16px; overflow: hidden; background: #EAE6DB; }
+  .shot img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .badge {
+    position: absolute; right: 12px; bottom: 10px; background: #242729; color: #F3F0E8; border-radius: 99px;
+    padding: 10px 18px; font-size: 14px; font-weight: 700; display: flex; align-items: center; gap: 8px; transform: rotate(2deg);
+    box-shadow: 0 20px 40px -22px rgba(36, 39, 41, 0.6);
+  }
+  .badge svg { width: 15px; height: 15px; }
+  .bottom { position: relative; z-index: 2; border-top: 1px solid #DCD7CA; padding-top: 18px; display: flex; align-items: center; justify-content: space-between; font-size: 15px; color: #5F6468; font-weight: 500; }
+  .bottom strong { color: #242729; font-weight: 700; }
+  .mono { font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: #5F6468; }
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="dots"></div>
+    <div class="top">
+      <div class="brand">
+        <div class="mark">
+          <svg viewBox="0 0 381 401" xmlns="http://www.w3.org/2000/svg">
+            <g fill="#E7E8EC">
+              <path d="M127 102 L127 159 L64 196 L64 139 Z"/>
+              <path d="M137 223 L185 251 L127 283 L79 256 Z"/>
+              <path d="M248 286 L317 325 L317 399 L184 323 Z"/>
+            </g>
+            <g fill="currentColor">
+              <path d="M64 73 L190.5 1 L317 73 L317 140.3 L190.5 68 L64 140.3 Z"/>
+              <path d="M317 140 L380 176 L380 363 L317 400 Z"/>
+              <path d="M1 234 L190.5 126 L267 170 L267 237 L190.5 193 L1 300 Z"/>
+              <path d="M184 251 L249 285 L64 394 L1 358 Z"/>
+            </g>
+          </svg>
+        </div>
+        <div class="word">IBRAF</div>
+      </div>
+      <div class="eyebrow">Portfolio — Vol. 2026</div>
+    </div>
+
+    <div class="main">
+      <div>
+        <h1>Ibrahim<br /><em>Aufa.</em></h1>
+        <p class="sub">I build digital experiences that make businesses stand out.</p>
+        <div class="tags">
+          <span class="tag">Next.js</span>
+          <span class="tag">React</span>
+          <span class="tag">TypeScript</span>
+          <span class="tag">Tailwind CSS</span>
+        </div>
+      </div>
+
+      <div class="art">
+        <div class="lime"></div>
+        <div class="mark-bg">
+          <svg viewBox="0 0 381 401" xmlns="http://www.w3.org/2000/svg">
+            <g fill="rgba(36,39,41,0.55)">
+              <path d="M127 102 L127 159 L64 196 L64 139 Z"/>
+              <path d="M137 223 L185 251 L127 283 L79 256 Z"/>
+              <path d="M248 286 L317 325 L317 399 L184 323 Z"/>
+            </g>
+            <g fill="currentColor">
+              <path d="M64 73 L190.5 1 L317 73 L317 140.3 L190.5 68 L64 140.3 Z"/>
+              <path d="M317 140 L380 176 L380 363 L317 400 Z"/>
+              <path d="M1 234 L190.5 126 L267 170 L267 237 L190.5 193 L1 300 Z"/>
+              <path d="M184 251 L249 285 L64 394 L1 358 Z"/>
+            </g>
+          </svg>
+        </div>
+        <div class="frame">
+          <div class="bar">
+            <i style="background:#C8C2B2"></i><i style="background:#C4F36B"></i><i style="background:#5B7614"></i>
+            <span class="addr">pockit.example</span>
+          </div>
+          <div class="shot"><img src="../public/images/projects/landing.jpg" alt="" /></div>
+        </div>
+        <div class="badge">
+          <svg viewBox="0 0 381 401" xmlns="http://www.w3.org/2000/svg">
+            <g fill="rgba(196,243,107,0.45)">
+              <path d="M127 102 L127 159 L64 196 L64 139 Z"/>
+              <path d="M137 223 L185 251 L127 283 L79 256 Z"/>
+              <path d="M248 286 L317 325 L317 399 L184 323 Z"/>
+            </g>
+            <g fill="#C4F36B">
+              <path d="M64 73 L190.5 1 L317 73 L317 140.3 L190.5 68 L64 140.3 Z"/>
+              <path d="M317 140 L380 176 L380 363 L317 400 Z"/>
+              <path d="M1 234 L190.5 126 L267 170 L267 237 L190.5 193 L1 300 Z"/>
+              <path d="M184 251 L249 285 L64 394 L1 358 Z"/>
+            </g>
+          </svg>
+          Freelance Web Developer
+        </div>
+      </div>
+    </div>
+
+    <div class="bottom">
+      <div><strong>Based in Indonesia</strong> — working with businesses everywhere.</div>
+      <div class="mono">Available for new projects</div>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<link rel="stylesheet" href="mobile.css" />
+<style>
+  body { background: #F7F6F2; }
+  .grain { position: absolute; inset: 0; background-image: radial-gradient(rgba(23,25,27,.05) 1px, transparent 1px); background-size: 22px 22px; opacity: .5; pointer-events: none; }
+  header { position: relative; z-index: 2; }
+  .avail { display: flex; align-items: center; gap: 9px; font-size: 13.5px; font-weight: 700; }
+  .avail i { width: 9px; height: 9px; border-radius: 99px; background: #2b9a6d; box-shadow: 0 0 0 4px rgba(43,154,109,.16); }
+  .title { position: relative; z-index: 2; padding: 14px 44px 0; }
+  .kicker { font-family: var(--mono); font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+  .name { font-family: var(--serif); font-size: 132px; line-height: 0.84; letter-spacing: -0.035em; margin-top: 16px; }
+  .name span { color: var(--accent-2); font-style: italic; font-size: .8em; vertical-align: top; margin-left: 6px; }
+  .subrow { display: flex; align-items: flex-end; justify-content: space-between; margin-top: 20px; padding-bottom: 22px; border-bottom: 1px solid #d9d7d0; }
+  .subrow .left { font-family: var(--serif); font-style: italic; font-size: 34px; color: var(--accent-2); line-height: 1; }
+  .subrow p { font-size: 16.5px; line-height: 1.55; color: var(--muted); font-weight: 500; max-width: 600px; margin-top: 14px; }
+  .collage { position: relative; height: 600px; margin: 26px 44px 0; z-index: 2; }
+  .c1 { position: absolute; left: 0; top: 0; width: 400px; height: 440px; }
+  .c1 .im { height: 380px; border-radius: 22px; overflow: hidden; }
+  .c2 { position: absolute; right: 0; top: 110px; width: 250px; }
+  .c2 .im { height: 290px; border-radius: 22px; overflow: hidden; }
+  .c2 .im img { object-position: center 30%; }
+  .c3 { position: absolute; left: 0; bottom: 0; width: 400px; }
+  .c3 .q { font-family: var(--serif); font-size: 40px; line-height: 1.02; letter-spacing: -0.02em; }
+  .c3 .q i { color: var(--accent-2); }
+  .cap { display: flex; justify-content: space-between; margin-top: 11px; font-family: var(--mono); font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: #7c8085; }
+  .sticker { position: absolute; right: 150px; top: 52px; width: 104px; height: 104px; border-radius: 999px; background: var(--accent-2); color: #fff; display: grid; place-items: center; text-align: center; transform: rotate(-12deg); box-shadow: 0 18px 34px -16px rgba(68,98,236,.6); z-index: 3; }
+  .sticker b { font-family: var(--serif); font-weight: 400; font-size: 30px; line-height: .9; }
+</style>
+</head>
+<body>
+  <div class="grain"></div>
+  <header class="m-top pad">
+    <span class="avail"><i></i> Available for commissions</span>
+    <div class="burger"><i></i></div>
+  </header>
+  <section class="title">
+    <span class="kicker">Portfolio — Vol. 04 · Jakarta, ID</span>
+    <div class="name">Mira<br />Sutedja<span>✳</span></div>
+    <div class="subrow">
+      <div>
+        <div class="left">art director &amp; photographer</div>
+        <p>Images and campaigns for hospitality, architecture and considered brands — made with patience and natural light.</p>
+      </div>
+    </div>
+  </section>
+  <section class="collage">
+    <div class="c1"><div class="im"><img src="assets/arch-curve.jpg" alt="" /></div><div class="cap"><span>01 — Blue Fold</span><span>Editorial</span></div></div>
+    <div class="sticker"><div><b>Open<br />2026</b></div></div>
+    <div class="c2"><div class="im"><img src="assets/ceramics-vase.jpg" alt="" /></div><div class="cap"><span>02 — Still Room</span><span>Interior</span></div></div>
+    <div class="c3"><div class="q">“I photograph the <i>quiet parts</i> of a place.”</div><div class="cap" style="margin-top:16px;padding-top:12px;border-top:1px solid #d9d7d0"><span>Selected work</span><span>2024 — 2026</span></div></div>
+  </section>
+</body>
+</html>
