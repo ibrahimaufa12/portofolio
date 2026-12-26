@@ -11,8 +11,6 @@ create table if not exists public.projects (
   slug text not null unique,
   status text not null default 'draft' check (status in ('draft', 'published')),
   sort_order integer not null default 0,
-  is_sample boolean not null default false,
-  demo_brand text,
   year text not null default '2026',
   visual text not null default 'business'
     check (visual in ('business', 'landing', 'commerce', 'corporate', 'portfolio', 'application')),
@@ -60,6 +58,10 @@ create table if not exists public.projects (
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
 );
+
+-- Remove legacy sample/demo columns if this migration is re-run on an older table.
+alter table public.projects drop column if exists is_sample;
+alter table public.projects drop column if exists demo_brand;
 
 create index if not exists projects_status_sort_idx on public.projects (status, sort_order, created_at);
 
@@ -138,3 +140,12 @@ drop policy if exists "Public can read portfolio media" on storage.objects;
 create policy "Public can read portfolio media"
   on storage.objects for select
   using (bucket_id = 'portfolio-media');
+
+-- ---------------------------------------------------------------------------
+-- Table and function privileges
+-- RLS policies alone are not enough: the API roles also need SQL grants.
+-- ---------------------------------------------------------------------------
+grant usage on schema public to anon, authenticated, service_role;
+grant select on table public.projects, public.blog_posts to anon, authenticated;
+grant select, insert, update, delete on table public.projects, public.blog_posts to service_role;
+grant execute on function public.set_updated_at() to authenticated, service_role;

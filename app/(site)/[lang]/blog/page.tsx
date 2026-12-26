@@ -12,6 +12,8 @@ import { site } from "@/data/site-config";
 import { getDictionary } from "@/data/i18n";
 import { fillTemplate, isLocale, localePath, type Locale } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { breadcrumbJsonLd, collectionPageJsonLd } from "@/lib/structured-data";
 
 type PageParams = { params: Promise<{ lang: string }> };
 
@@ -49,9 +51,27 @@ export default async function BlogPage({ params }: PageParams) {
   const dict = getDictionary(locale);
   const copy = dict.blog;
   const posts = await getPublicPosts(locale);
+  const jsonLd = [
+    collectionPageJsonLd({
+      locale,
+      path: "/blog",
+      title: dict.meta.blog.title,
+      description: dict.meta.blog.description,
+      items: posts.map((post) => ({
+        name: post.title,
+        path: `/blog/${post.slug}`,
+        image: post.cover,
+      })),
+    }),
+    breadcrumbJsonLd(locale, [
+      { name: dict.nav.items.about, path: "/" },
+      { name: dict.nav.items.blog, path: "/blog" },
+    ]),
+  ];
 
   return (
     <>
+      <JsonLd data={jsonLd} />
       <PageHero
         index={copy.hero.index}
         eyebrow={copy.hero.eyebrow}

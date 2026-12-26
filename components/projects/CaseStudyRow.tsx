@@ -36,11 +36,7 @@ export function CaseStudyRow({
         <div className="relative aspect-[16/11] overflow-hidden rounded-[1.75rem] border border-line bg-mist sm:aspect-[16/10]">
           <Image
             src={project.cover}
-            alt={
-              project.demoBrand
-                ? fillTemplate(copy.coverAltBrand, { title: project.title, brand: project.demoBrand })
-                : fillTemplate(copy.coverAlt, { title: project.title })
-            }
+            alt={fillTemplate(copy.coverAlt, { title: project.title })}
             fill
             sizes="(min-width: 1024px) 760px, 94vw"
             className="object-cover transition-transform duration-[1.2s] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.045]"
@@ -48,11 +44,6 @@ export function CaseStudyRow({
           <span className="absolute left-5 top-5 rounded-full bg-paper/92 px-3.5 py-1.5 font-mono text-[0.625rem] uppercase tracking-[0.14em] text-ink backdrop-blur-sm">
             {String(index + 1).padStart(2, "0")} — {project.year}
           </span>
-          {project.isSample ? (
-            <span className="absolute right-5 top-5 rounded-full border border-ink/10 bg-surface/92 px-3.5 py-1.5 font-mono text-[0.625rem] uppercase tracking-[0.14em] text-muted backdrop-blur-sm">
-              {copy.sample}
-            </span>
-          ) : null}
           <span className="absolute bottom-5 right-5 hidden translate-y-2 items-center gap-2 rounded-full bg-paper px-4 py-2.5 text-sm font-semibold text-ink opacity-0 shadow-[0_18px_36px_-20px_rgba(23,25,27,0.5)] transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-y-0 group-hover:opacity-100 sm:inline-flex">
             {copy.viewCaseStudy}
             <ArrowUpRight aria-hidden="true" className="size-4" />
@@ -111,11 +102,6 @@ export function CaseStudyRow({
               />
             </span>
           </Link>
-          {project.demoBrand ? (
-            <span className="text-[0.8125rem] font-medium text-muted">
-              Demo brand: <span className="text-ink/80">{project.demoBrand}</span>
-            </span>
-          ) : null}
         </div>
       </div>
     </article>

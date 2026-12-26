@@ -7,7 +7,9 @@ import { ArrowUpRight, Clock, MapPin } from "lucide-react";
 import { socials, site } from "@/data/site-config";
 import { getDictionary } from "@/data/i18n";
 import { isLocale, localePath, type Locale } from "@/lib/i18n";
-import { pageMetadata } from "@/lib/seo";
+import { absoluteUrl, pageMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { breadcrumbJsonLd, businessId, personId, websiteId } from "@/lib/structured-data";
 import { isPublishableHref } from "@/lib/utils";
 import { PageHero } from "@/components/sections/PageHero";
 import { Reveal } from "@/components/animations/Reveal";
@@ -39,10 +41,29 @@ export default async function ContactPage({ params }: PageParams) {
   const locale = await resolveLocale(params);
   const dict = getDictionary(locale);
   const copy = dict.contact;
-  const unlinkedCount = socials.filter((social) => !isPublishableHref(social.href)).length;
+  const pageUrl = absoluteUrl(localePath(locale, "/contact"));
+  const jsonLd = [
+    {
+      "@context": "https://schema.org",
+      "@type": "ContactPage",
+      "@id": `${pageUrl}#page`,
+      url: pageUrl,
+      name: dict.meta.contact.title,
+      description: dict.meta.contact.description,
+      inLanguage: locale === "id" ? "id-ID" : "en-US",
+      isPartOf: { "@id": websiteId },
+      about: { "@id": businessId },
+      mainEntity: { "@id": personId },
+    },
+    breadcrumbJsonLd(locale, [
+      { name: dict.nav.items.about, path: "/" },
+      { name: dict.nav.items.contact, path: "/contact" },
+    ]),
+  ];
 
   return (
     <>
+      <JsonLd data={jsonLd} />
       <PageHero
         index={copy.hero.index}
         eyebrow={copy.hero.eyebrow}
@@ -131,11 +152,7 @@ export default async function ContactPage({ params }: PageParams) {
                 </dl>
 
                 <p className="mt-7 border-t border-ivory/12 pt-5 text-[0.875rem] leading-relaxed text-ivory/60">
-                  {copy.sidebar.noteBefore}
-                  <span className="font-mono text-[0.75rem] text-ivory/80">
-                    {copy.sidebar.noteCode}
-                  </span>
-                  {copy.sidebar.noteAfter}
+                  {copy.sidebar.note}
                 </p>
               </div>
             </Reveal>
@@ -168,29 +185,13 @@ export default async function ContactPage({ params }: PageParams) {
                           >
                             <ArrowUpRight aria-hidden="true" className="size-4" />
                           </a>
-                        ) : (
-                          <span className="shrink-0 rounded-full border border-ink/10 bg-paper px-2.5 py-1 font-mono text-[0.5625rem] uppercase tracking-[0.12em] text-muted">
-                            {copy.channels.notLinked}
-                          </span>
-                        )}
+                        ) : null}
                       </li>
                     );
                   })}
                 </ul>
 
-                {unlinkedCount > 0 ? (
-                  <p className="mt-5 rounded-2xl bg-paper px-4 py-3.5 text-[0.8125rem] leading-relaxed text-muted">
-                    {unlinkedCount === socials.length
-                      ? copy.channels.unlinkedAll
-                      : copy.channels.unlinkedPartial}
-                    <span className="whitespace-nowrap font-mono text-[0.75rem] text-ink/75">
-                      {copy.channels.code}
-                    </span>{" "}
-                    {unlinkedCount === socials.length
-                      ? copy.channels.unlinkedEndAll
-                      : copy.channels.unlinkedEndPartial}
-                  </p>
-                ) : null}
+
               </div>
             </Reveal>
           </div>

@@ -1,6 +1,6 @@
 /**
- * English (default) content dictionary. Every visible string that is not
- * editable project data lives here; `id.ts` must implement the same shape.
+ * English (default) content dictionary. Every visible string that does not
+ * come from Supabase lives here; `id.ts` must implement the same shape.
  */
 export const en = {
   meta: {
@@ -17,7 +17,7 @@ export const en = {
     work: {
       title: "My Work",
       description:
-        "A curated gallery of website concepts and builds across business websites, landing pages, e-commerce, corporate sites, portfolios and custom web applications.",
+        "A curated gallery of websites and web applications across business websites, landing pages, e-commerce, corporate sites, portfolios and custom builds.",
     },
     services: {
       title: "Services & Pricing",
@@ -101,9 +101,7 @@ export const en = {
   footer: {
     services: "Services",
     connect: "Connect",
-    notLinked: "Not linked",
     rights: "© {year} {name}. All rights reserved.",
-    builtWith: "Built with Next.js, Tailwind CSS & Motion.",
   },
 
   notFound: {
@@ -140,9 +138,11 @@ export const en = {
       },
     },
     heroVisual: {
-      browserLabel: "ibraf — selected work",
-      landingAlt: "Preview of the Pockit landing page concept",
-      portfolioAlt: "Preview of the Mira Sutedja portfolio concept",
+      browserLabel: "ibraf — design & development",
+      designLabel: "Interface design",
+      designNote: "Typography, spacing and a clear content hierarchy.",
+      buildLabel: "Production build",
+      buildNote: "Fast pages, accessible components and clean metadata.",
       badge: "Portfolio — Vol. 2026",
     },
     about: {
@@ -288,11 +288,7 @@ export const en = {
       all: "All case studies",
       scroll: "Scroll to explore",
       projectsUnit: "projects",
-      sample: "Sample",
-      conceptFor: "Concept for {brand}",
       previewAlt: "{title} design preview",
-      previewAltBrand: "{title} design preview for {brand}",
-      coverAlt: "{title} design preview",
       viewCursor: "View",
     },
     cta: {
@@ -318,8 +314,12 @@ export const en = {
         builtWith: "Built with",
         builtWithValue: "Next.js, React & TypeScript",
         status: "Status",
-        statusValue: "Sample concepts — accepting new work",
+        statusValue: "Open for new projects",
       },
+    },
+    empty: {
+      title: "Selected projects are on the way.",
+      text: "New case studies are being prepared. In the meantime, tell me about your project and let's see if we're a good fit.",
     },
     cta: {
       eyebrow: "See something that fits?",
@@ -337,17 +337,11 @@ export const en = {
     showing: "Showing {visible} of {total} projects",
     liveWebsite: "Live Website",
     liveAria: "Visit the live {title} website (opens in a new tab)",
-    notLinked: "Live website not linked yet",
     viewDetails: "View Details",
     viewAria: "View details for {title}",
-    conceptFor: "Concept for {brand}",
-    sample: "Sample",
     techAria: "Technologies used",
     coverAlt: "{title} website design preview",
-    coverAltBrand: "{title} website design preview for {brand}",
-    emptyBefore: "No projects in this category yet. New work is added to ",
-    emptyCode: "data/projects.ts",
-    emptyAfter: " as it ships.",
+    empty: "No projects in this category yet.",
     showAll: "Show all projects",
     cursorView: "View",
     durationType: "{duration} · {type}",
@@ -373,13 +367,15 @@ export const en = {
       viewCaseStudy: "View Case Study",
       viewAria: "View the {title} case study",
       coverAlt: "{title} website design preview",
-      coverAltBrand: "{title} website design preview for {brand}",
-      sample: "Sample",
       techAria: "Technologies used",
       duration: "Duration",
       projectType: "Project type",
       industry: "Industry",
       viewCursor: "View",
+    },
+    empty: {
+      title: "Case studies are on the way.",
+      text: "In-depth write-ups are being prepared. In the meantime, explore services or start a conversation about your project.",
     },
     cta: {
       eyebrow: "Your project next",
@@ -391,37 +387,12 @@ export const en = {
     },
   },
 
-  sampleNotice: {
-    title: "Sample case study.",
-    noBrand: "This entry uses a fictional demo brand; ",
-    withBrand: "{brand} is a fictional demo brand; ",
-    detail:
-      "the copy, mockups and any figures below are template placeholders built to show the layout. Replace them in ",
-    code: "data/projects.ts",
-    detailAfter:
-      " with a real project you have permission to show, then set ",
-    flag: "isSample",
-    detailEnd: " to false.",
-    compact: "template content to replace.",
-  },
-
-  disabledAction: {
-    title:
-      "Live URL not linked yet. Add the real address in data/projects.ts when the site is online.",
-  },
-
   caseStudy: {
-    metaNotFound: "Case study not found",
     hero: {
       index: "Case study",
       eyebrow: "{category} · {year}",
       visitLive: "Visit live site",
       discussSimilar: "Discuss a similar project",
-      notLinked: "Live website not linked yet",
-      sampleNoLive:
-        "This sample uses a fictional demo brand, so there is no live site to visit. When you replace it with a real project, add its URL to liveUrl in data/projects.ts and this button becomes a working link.",
-      nonSampleNoLive:
-        "The live URL has not been added yet. Set liveUrl in data/projects.ts to activate this link.",
     },
     metaLabels: {
       industry: "Industry",
@@ -430,10 +401,7 @@ export const en = {
       role: "Role",
       year: "Year",
     },
-    coverAlt: "{title} concept — desktop home page",
-    coverAltBrand: "{title} concept — desktop home page for {brand}",
-    coverCaptionSample:
-      "Concept mockup created for this template — not a screenshot of a live client site.",
+    coverAlt: "{title} — desktop home page",
     coverCaptionReal: "Desktop home page.",
     tocTitle: "On this page",
     toc: {
@@ -464,19 +432,8 @@ export const en = {
     desktopCaption: "Desktop — home page",
     mobileCaption: "Mobile — home page",
     desktopAlt: "{title} desktop layout",
-    desktopAltBrand: "{title} desktop layout for {brand}",
     mobileAlt: "{title} mobile layout",
-    mobileAltBrand: "{title} mobile layout for {brand}",
-    screenshotsPlaceholder: "Screenshots will be added when the project is ready to share.",
-    sampleScreenshotsNote:
-      "These previews are design mockups of the fictional demo brand, rendered for this template — they are not screenshots of a live client website.",
-    resultsClientNote: "Verified outcome supplied by the client for this project.",
-    noResultsNoteBefore:
-      "No verified results are published for this project yet, so there is no Results section. When you can point to real numbers, add them to ",
-    codeResults: "results",
-    noResultsNoteMiddle: " in ",
-    codeProjects: "data/projects.ts",
-    noResultsNoteAfter: " and the section appears automatically.",
+    resultsClientNote: "Outcome reported for this project.",
     prev: "Previous",
     next: "Next",
     techRoles: {
@@ -518,7 +475,6 @@ export const en = {
       titleItalic: "We refine the rest together.",
       mostChosen: "Most chosen",
       investment: "Investment",
-      editable: "Prices are editable placeholders",
       ctaAriaSuffix: " — go to the contact form",
       items: [
         {
@@ -612,7 +568,6 @@ export const en = {
       titleItalic: "priced separately.",
       intro:
         "Not every project needs these. When yours does, they are scoped as separate line items so you can see exactly what you are paying for.",
-      editable: "Figures are editable placeholders",
       items: [
         {
           name: "Additional page",
@@ -741,21 +696,10 @@ export const en = {
       responseLabel: "Typical response time",
       locationLabel: "Where I work",
       locationValue: "Based in Indonesia · working remotely",
-      noteBefore: "Response time and availability are editable in ",
-      noteCode: "data/site-config.ts",
-      noteAfter:
-        ". You will get a real reply from me, not an autoresponder.",
+      note: "You will get a real reply from me, not an autoresponder.",
     },
     channels: {
       eyebrow: "Other ways to reach me",
-      notLinked: "Not linked yet",
-      unlinkedAll:
-        "None of the direct channels are linked yet, so the contact form above is the working way to get in touch. Add real addresses in ",
-      unlinkedPartial:
-        "Channels marked “Not linked yet” are waiting for a real address. Add each one in ",
-      code: "data/site-config.ts",
-      unlinkedEndAll: " to turn them into a working link.",
-      unlinkedEndPartial: " to turn it into a working link.",
     },
     closing: {
       eyebrow: "Before you send",
@@ -781,16 +725,6 @@ export const en = {
       textAfter: " {responseTimeInline}.",
       another: "Send another message",
       browseWork: "Browse my work",
-    },
-    notConfigured: {
-      title: "This form is not connected to an email service yet.",
-      part1:
-        "Messages sent from here will not be delivered until delivery is configured on the server: set ",
-      part2: ", ",
-      part3: " and ",
-      part4: ", or a ",
-      part5: ". See ",
-      part6: " and the README. Nothing you type here is stored.",
     },
     interest: {
       prefix: "Interested in: ",
@@ -843,9 +777,6 @@ export const en = {
     },
     error: {
       title: "Your message was not sent.",
-      devNoteBefore: "Developer note: configure Resend or a webhook (see ",
-      devNoteCode: ".env.example",
-      devNoteAfter: "), then send again. Nothing was stored.",
     },
     footer: {
       privacy:
@@ -856,14 +787,14 @@ export const en = {
     },
     errors: {
       validation: "Please fix the highlighted fields and send the form again.",
-      notConfigured:
-        "This form is not connected to a delivery service yet, so your message was not sent.",
       rateLimited:
         "Too many messages from this connection. Please wait a few minutes and try again.",
+      unavailable:
+        "Email delivery is unavailable right now. Please email {email} directly and I'll reply within two business days.",
       fallback:
-        "Something went wrong and your message was not sent. Please try again in a few minutes.",
+        "Something went wrong and your message was not sent. Please try again in a few minutes or email {email} directly.",
       network:
-        "Network error — your message was not sent. Check your connection and try again.",
+        "Network error — your message was not sent. Check your connection and try again, or email {email} directly.",
     },
     validation: {
       nameMin: "Please enter your full name.",
@@ -907,8 +838,8 @@ export const en = {
     invalidRequest: "The request could not be read.",
     invalidJson: "The request body is not valid JSON.",
     validationError: "Please check the highlighted fields and try again.",
-    notConfigured:
-      "This form is not connected to a delivery service yet, so your message was not sent. Email delivery still needs to be configured on the server.",
+    deliveryUnavailable:
+      "Email delivery is unavailable right now. Please use the direct email address instead.",
     deliveryFailed:
       "The message could not be delivered right now, so it was not sent. Please try again in a few minutes.",
     success: "Message sent.",

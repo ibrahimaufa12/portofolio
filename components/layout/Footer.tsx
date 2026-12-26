@@ -95,12 +95,7 @@ export function Footer({ locale, dict }: { locale: Locale; dict: Dictionary }) {
                         <ArrowUpRight aria-hidden="true" className="size-3.5" />
                       </a>
                     ) : (
-                      <span className="flex items-center gap-2 text-ivory/55">
-                        {social.label}
-                        <span className="rounded-full border border-ivory/15 px-2 py-0.5 font-mono text-[0.5625rem] uppercase tracking-[0.12em] text-ivory/45">
-                          {footer.notLinked}
-                        </span>
-                      </span>
+                      <span className="text-ivory/55">{social.label}</span>
                     )}
                   </li>
                 );
@@ -123,7 +118,6 @@ export function Footer({ locale, dict }: { locale: Locale; dict: Dictionary }) {
         {/* Bottom bar */}
         <div className="mt-8 flex flex-col gap-5 border-t border-ivory/10 pt-6 text-[0.8125rem] text-ivory/50 sm:flex-row sm:items-center sm:justify-between">
           <p>{fillTemplate(footer.rights, { year: site.copyrightYear, name: site.name })}</p>
-          <p className="hidden md:block">{footer.builtWith}</p>
           <BackToTop label={common.backToTop} />
         </div>
       </div>

@@ -3,7 +3,6 @@ import { notFound } from "next/navigation";
 import { Check } from "lucide-react";
 import { PageHero } from "@/components/sections/PageHero";
 import { CaseStudyRow } from "@/components/projects/CaseStudyRow";
-import { SampleNotice } from "@/components/projects/SampleNotice";
 import { CtaPanel } from "@/components/ui/CtaPanel";
 import { Reveal } from "@/components/animations/Reveal";
 import { getPublicProjects } from "@/lib/content";
@@ -11,6 +10,8 @@ import { site } from "@/data/site-config";
 import { getDictionary } from "@/data/i18n";
 import { isLocale, localePath, type Locale } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { breadcrumbJsonLd, collectionPageJsonLd } from "@/lib/structured-data";
 
 type PageParams = { params: Promise<{ lang: string }> };
 
@@ -37,9 +38,27 @@ export default async function CaseStudiesPage({ params }: PageParams) {
   const dict = getDictionary(locale);
   const projects = await getPublicProjects(locale);
   const hero = dict.caseStudies.hero;
+  const jsonLd = [
+    collectionPageJsonLd({
+      locale,
+      path: "/case-studies",
+      title: dict.meta.caseStudies.title,
+      description: dict.meta.caseStudies.description,
+      items: projects.map((project) => ({
+        name: project.title,
+        path: `/case-studies/${project.slug}`,
+        image: project.cover,
+      })),
+    }),
+    breadcrumbJsonLd(locale, [
+      { name: dict.nav.items.about, path: "/" },
+      { name: dict.nav.items.caseStudies, path: "/case-studies" },
+    ]),
+  ];
 
   return (
     <>
+      <JsonLd data={jsonLd} />
       <PageHero
         index={hero.index}
         eyebrow={hero.eyebrow}
@@ -66,21 +85,30 @@ export default async function CaseStudiesPage({ params }: PageParams) {
       />
 
       <section className="container-page pb-24 pt-14 sm:pb-28 lg:pb-36 lg:pt-20">
-        <Reveal y={18}>
-          <SampleNotice copy={dict.sampleNotice} />
-        </Reveal>
-
-        <div className="mt-10 lg:mt-12">
-          {projects.map((project, index) => (
-            <CaseStudyRow
-              key={project.slug}
-              project={project}
-              index={index}
-              locale={locale}
-              copy={dict.caseStudies.row}
-            />
-          ))}
-        </div>
+        {projects.length === 0 ? (
+          <Reveal y={18}>
+            <div className="rounded-[1.75rem] border border-dashed border-ink/20 bg-surface px-6 py-16 text-center">
+              <p className="font-serif text-[1.85rem] leading-tight tracking-[-0.02em] text-ink">
+                {dict.caseStudies.empty.title}
+              </p>
+              <p className="mx-auto mt-3 max-w-lg text-[0.9375rem] leading-[1.75] text-muted">
+                {dict.caseStudies.empty.text}
+              </p>
+            </div>
+          </Reveal>
+        ) : (
+          <div>
+            {projects.map((project, index) => (
+              <CaseStudyRow
+                key={project.slug}
+                project={project}
+                index={index}
+                locale={locale}
+                copy={dict.caseStudies.row}
+              />
+            ))}
+          </div>
+        )}
       </section>
 
       <div className="pb-20 sm:pb-24 lg:pb-28">

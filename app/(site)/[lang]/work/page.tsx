@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { PageHero } from "@/components/sections/PageHero";
 import { WorkGallery } from "@/components/projects/WorkGallery";
-import { SampleNotice } from "@/components/projects/SampleNotice";
 import { Reveal } from "@/components/animations/Reveal";
 import { CtaPanel } from "@/components/ui/CtaPanel";
 import { getPublicProjects } from "@/lib/content";
@@ -10,6 +9,8 @@ import { site } from "@/data/site-config";
 import { getDictionary } from "@/data/i18n";
 import { isLocale, localePath, type Locale } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { breadcrumbJsonLd, collectionPageJsonLd } from "@/lib/structured-data";
 
 type PageParams = { params: Promise<{ lang: string }> };
 
@@ -37,9 +38,27 @@ export default async function WorkPage({ params }: PageParams) {
   const projects = await getPublicProjects(locale);
   const categoriesInUse = new Set(projects.map((project) => project.category)).size;
   const hero = dict.work.hero;
+  const jsonLd = [
+    collectionPageJsonLd({
+      locale,
+      path: "/work",
+      title: dict.meta.work.title,
+      description: dict.meta.work.description,
+      items: projects.map((project) => ({
+        name: project.title,
+        path: `/case-studies/${project.slug}`,
+        image: project.cover,
+      })),
+    }),
+    breadcrumbJsonLd(locale, [
+      { name: dict.nav.items.about, path: "/" },
+      { name: dict.nav.items.work, path: "/work" },
+    ]),
+  ];
 
   return (
     <>
+      <JsonLd data={jsonLd} />
       <PageHero
         index={hero.index}
         eyebrow={hero.eyebrow}
@@ -57,15 +76,20 @@ export default async function WorkPage({ params }: PageParams) {
       />
 
       <section className="container-page pb-24 pt-12 sm:pb-28 lg:pb-36 lg:pt-16">
-        <Reveal y={18}>
-          <SampleNotice copy={dict.sampleNotice} className="mb-10" />
-        </Reveal>
-
-        <WorkGallery
-          projects={projects}
-          locale={locale}
-          copy={{ ...dict.workGallery, disabledTitle: dict.disabledAction.title }}
-        />
+        {projects.length === 0 ? (
+          <Reveal y={18}>
+            <div className="rounded-[1.75rem] border border-dashed border-ink/20 bg-surface px-6 py-16 text-center">
+              <p className="font-serif text-[1.85rem] leading-tight tracking-[-0.02em] text-ink">
+                {dict.work.empty.title}
+              </p>
+              <p className="mx-auto mt-3 max-w-lg text-[0.9375rem] leading-[1.75] text-muted">
+                {dict.work.empty.text}
+              </p>
+            </div>
+          </Reveal>
+        ) : (
+          <WorkGallery projects={projects} locale={locale} copy={dict.workGallery} />
+        )}
       </section>
 
       <div className="pb-20 sm:pb-24 lg:pb-28">

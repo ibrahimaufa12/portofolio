@@ -14,7 +14,6 @@ import {
   ChevronDown,
   CircleCheck,
   CircleExclamationPoint,
-  Info,
   LoaderCircle,
   Send,
 } from "lucide-react";
@@ -66,8 +65,6 @@ type FormStatus =
   | { kind: "submitting" }
   | { kind: "success"; firstName: string; email: string }
   | { kind: "error"; code: string; message: string };
-
-type ConfigState = "checking" | "configured" | "not_configured" | "unknown";
 
 type FormCopy = Dictionary["contactForm"];
 
@@ -172,7 +169,6 @@ export function ContactForm({
   const [appliedPackage, setAppliedPackage] = useState(requestedPackage);
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
   const [status, setStatus] = useState<FormStatus>({ kind: "idle" });
-  const [configState, setConfigState] = useState<ConfigState>("checking");
   const successRef = useRef<HTMLDivElement>(null);
 
   /* If the query changes without remounting, apply the new package once. */
@@ -186,25 +182,6 @@ export function ContactForm({
       }));
     }
   }
-
-  /* Ask the backend whether email delivery is set up. */
-  useEffect(() => {
-    const controller = new AbortController();
-    (async () => {
-      try {
-        const response = await fetch("/api/contact", {
-          cache: "no-store",
-          signal: controller.signal,
-        });
-        if (!response.ok) throw new Error(`status ${response.status}`);
-        const data: { configured?: boolean } = await response.json();
-        setConfigState(data.configured ? "configured" : "not_configured");
-      } catch {
-        if (!controller.signal.aborted) setConfigState("unknown");
-      }
-    })();
-    return () => controller.abort();
-  }, []);
 
   /* Move focus to the confirmation when the message was really delivered. */
   useEffect(() => {
@@ -311,16 +288,6 @@ export function ContactForm({
         return;
       }
 
-      if (response.status === 503 && payload?.error === "not_configured") {
-        setConfigState("not_configured");
-        setStatus({
-          kind: "error",
-          code: "not_configured",
-          message: copy.errors.notConfigured,
-        });
-        return;
-      }
-
       if (response.status === 429) {
         setStatus({
           kind: "error",
@@ -330,16 +297,25 @@ export function ContactForm({
         return;
       }
 
+      if (response.status === 503 || payload?.error === "delivery_unavailable") {
+        setStatus({
+          kind: "error",
+          code: "delivery_unavailable",
+          message: fillTemplate(copy.errors.unavailable, { email: site.email }),
+        });
+        return;
+      }
+
       setStatus({
         kind: "error",
         code: payload?.error ?? "delivery_failed",
-        message: copy.errors.fallback,
+        message: fillTemplate(copy.errors.fallback, { email: site.email }),
       });
     } catch {
       setStatus({
         kind: "error",
         code: "network_error",
-        message: copy.errors.network,
+        message: fillTemplate(copy.errors.network, { email: site.email }),
       });
     }
   }
@@ -392,31 +368,6 @@ export function ContactForm({
 
   return (
     <div>
-      {configState === "not_configured" ? (
-        <div
-          role="status"
-          className="mb-7 flex items-start gap-3.5 rounded-[1.5rem] border border-amber/30 bg-amber-soft p-5 text-[0.875rem] leading-relaxed text-ink/85"
-        >
-          <Info aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-amber" />
-          <div>
-            <p className="font-semibold text-ink">{copy.notConfigured.title}</p>
-            <p className="mt-1.5">
-              {copy.notConfigured.part1}
-              <code className="font-mono text-[0.75rem] text-ink">RESEND_API_KEY</code>
-              {copy.notConfigured.part2}
-              <code className="font-mono text-[0.75rem] text-ink">CONTACT_TO_EMAIL</code>
-              {copy.notConfigured.part3}
-              <code className="font-mono text-[0.75rem] text-ink">CONTACT_FROM_EMAIL</code>
-              {copy.notConfigured.part4}
-              <code className="font-mono text-[0.75rem] text-ink">CONTACT_WEBHOOK_URL</code>
-              {copy.notConfigured.part5}
-              <code className="font-mono text-[0.75rem] text-ink">.env.example</code>
-              {copy.notConfigured.part6}
-            </p>
-          </div>
-        </div>
-      ) : null}
-
       <form
         onSubmit={handleSubmit}
         noValidate
@@ -659,13 +610,6 @@ export function ContactForm({
             <div>
               <p className="font-semibold text-ink">{copy.error.title}</p>
               <p className="mt-1">{status.message}</p>
-              {status.code === "not_configured" ? (
-                <p className="mt-1.5 text-[0.8125rem] text-ink/70">
-                  {copy.error.devNoteBefore}
-                  <code className="font-mono text-[0.75rem]">{copy.error.devNoteCode}</code>
-                  {copy.error.devNoteAfter}
-                </p>
-              ) : null}
             </div>
           </div>
         ) : null}

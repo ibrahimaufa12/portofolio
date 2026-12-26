@@ -4,16 +4,15 @@ import { useMemo, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { AnimatePresence, motion } from "motion/react";
-import { ArrowUpRight, Lock, RotateCcw } from "lucide-react";
+import { ArrowUpRight, RotateCcw } from "lucide-react";
 import { isLive, type Project } from "@/data/projects";
 import type { Dictionary } from "@/data/i18n";
 import { ButtonLink } from "@/components/ui/Button";
-import { DisabledAction } from "@/components/ui/DisabledAction";
 import { EASE } from "@/lib/motion";
 import { fillTemplate, localePath, type Locale } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
-type GalleryCopy = Dictionary["workGallery"] & { disabledTitle: string };
+type GalleryCopy = Dictionary["workGallery"];
 
 /**
  * Asymmetric editorial layout. Each project keeps a fixed "slot" so the
@@ -52,18 +51,7 @@ function CardActions({
         >
           {copy.liveWebsite}
         </ButtonLink>
-      ) : (
-        <DisabledAction
-          title={copy.disabledTitle}
-          className={cn(
-            "px-4 py-2",
-            onDark && "border-ivory/40 text-ivory/80 hover:text-ivory/80",
-          )}
-        >
-          <Lock aria-hidden="true" className="size-3.5" />
-          {copy.notLinked}
-        </DisabledAction>
-      )}
+      ) : null}
       <ButtonLink
         href={href}
         variant={onDark ? "accent" : "outline"}
@@ -92,9 +80,6 @@ function WorkCard({
   const pattern = PATTERNS[index % PATTERNS.length];
   const href = localePath(locale, `/case-studies/${project.slug}`);
   const viewAria = fillTemplate(copy.viewAria, { title: project.title });
-  const conceptFor = project.demoBrand
-    ? fillTemplate(copy.conceptFor, { brand: project.demoBrand })
-    : project.year;
 
   return (
     <motion.article
@@ -122,11 +107,7 @@ function WorkCard({
       >
         <Image
           src={project.cover}
-          alt={
-            project.demoBrand
-              ? fillTemplate(copy.coverAltBrand, { title: project.title, brand: project.demoBrand })
-              : fillTemplate(copy.coverAlt, { title: project.title })
-          }
+          alt={fillTemplate(copy.coverAlt, { title: project.title })}
           fill
           sizes="(min-width: 1024px) 720px, (min-width: 640px) 50vw, 94vw"
           className="object-cover transition-transform duration-[1.2s] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.055]"
@@ -137,11 +118,6 @@ function WorkCard({
           <span className="text-accent-strong">{String(index + 1).padStart(2, "0")}</span>
           {project.category}
         </span>
-        {project.isSample ? (
-          <span className="pointer-events-none absolute right-4 top-4 z-30 rounded-full border border-ink/10 bg-surface/92 px-3.5 py-1.5 font-mono text-[0.625rem] uppercase tracking-[0.14em] text-muted backdrop-blur-sm">
-            {copy.sample}
-          </span>
-        ) : null}
 
         {/* Whole image opens the case study */}
         <Link
@@ -160,7 +136,7 @@ function WorkCard({
           className="pointer-events-none absolute inset-0 z-20 hidden bg-charcoal/65 opacity-0 backdrop-blur-[2px] transition-opacity duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:opacity-100 group-focus-within:opacity-100 [@media(hover:hover)]:flex [@media(hover:hover)]:flex-col [@media(hover:hover)]:justify-between [@media(hover:hover)]:p-5 [@media(hover:hover)]:sm:p-6"
         >
           <div className="flex items-center justify-between gap-4 text-ivory">
-            <span className="eyebrow text-lime">{conceptFor}</span>
+            <span className="eyebrow text-lime">{project.year}</span>
             <ArrowUpRight aria-hidden="true" className="size-5" />
           </div>
 
@@ -316,11 +292,7 @@ export function WorkGallery({
 
       {visible.length === 0 ? (
         <div className="mt-10 flex flex-col items-center gap-5 rounded-[1.75rem] border border-dashed border-ink/20 bg-surface px-6 py-16 text-center">
-          <p className="max-w-md text-[0.9875rem] leading-relaxed text-muted">
-            {copy.emptyBefore}
-            <span className="font-mono text-[0.8125rem] text-ink">{copy.emptyCode}</span>
-            {copy.emptyAfter}
-          </p>
+          <p className="max-w-md text-[0.9875rem] leading-relaxed text-muted">{copy.empty}</p>
           <button
             type="button"
             onClick={() => setFilter(copy.all)}

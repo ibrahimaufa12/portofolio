@@ -1,23 +1,25 @@
 import { contactSchema, fieldErrorsFrom, type ContactInput } from "@/lib/contact";
+import { site } from "@/data/site-config";
 
 /**
  * Contact form endpoint.
  *
- *   GET  /api/contact   → { configured, provider, missing } so the form can
- *                         tell visitors honestly when delivery is not set up.
- *   POST /api/contact   → validates the submission and delivers it through
- *                         Resend or a webhook. It never reports success unless
- *                         the delivery provider actually accepted the message.
+ * POST /api/contact validates the submission and delivers it through Resend
+ * (or a webhook). It never reports success unless the delivery provider
+ * actually accepted the message.
  *
  * Environment variables (see .env.example):
- *   RESEND_API_KEY, CONTACT_TO_EMAIL, CONTACT_FROM_EMAIL   → Resend delivery
- *   CONTACT_WEBHOOK_URL, CONTACT_WEBHOOK_SECRET (optional)  → webhook delivery
+ *   RESEND_API_KEY                               → Resend delivery
+ *   CONTACT_TO_EMAIL                             → recipient, defaults to ibrahimaufa.03@gmail.com
+ *   CONTACT_FROM_EMAIL                           → verified sender, defaults to Resend's test sender
+ *   CONTACT_WEBHOOK_URL, CONTACT_WEBHOOK_SECRET  → optional webhook fallback
  */
 
 const MAX_BODY_BYTES = 32 * 1024;
 const RATE_WINDOW_MS = 10 * 60 * 1000;
 const RATE_MAX = 5;
 const UPSTREAM_TIMEOUT_MS = 10_000;
+const DEFAULT_FROM = "IBRAF Portfolio <onboarding@resend.dev>";
 
 type DeliveryConfig =
   | { provider: "resend"; apiKey: string; to: string; from: string }
@@ -34,29 +36,27 @@ function readEnv(name: string) {
   return typeof value === "string" && value.trim().length > 0 ? value.trim() : null;
 }
 
-function getDeliveryConfig(): { config: DeliveryConfig | null; missing: string[] } {
+function getDeliveryConfig(): DeliveryConfig | null {
   const apiKey = readEnv("RESEND_API_KEY");
-  const to = readEnv("CONTACT_TO_EMAIL");
-  const from = readEnv("CONTACT_FROM_EMAIL");
-
-  if (apiKey && to && from) {
-    return { config: { provider: "resend", apiKey, to, from }, missing: [] };
+  if (apiKey) {
+    return {
+      provider: "resend",
+      apiKey,
+      to: readEnv("CONTACT_TO_EMAIL") ?? site.email,
+      from: readEnv("CONTACT_FROM_EMAIL") ?? DEFAULT_FROM,
+    };
   }
 
   const webhookUrl = readEnv("CONTACT_WEBHOOK_URL");
   if (webhookUrl && /^https?:\/\//i.test(webhookUrl)) {
     return {
-      config: { provider: "webhook", url: webhookUrl, secret: readEnv("CONTACT_WEBHOOK_SECRET") },
-      missing: [],
+      provider: "webhook",
+      url: webhookUrl,
+      secret: readEnv("CONTACT_WEBHOOK_SECRET"),
     };
   }
 
-  const missing: string[] = [];
-  if (!apiKey) missing.push("RESEND_API_KEY");
-  if (!to) missing.push("CONTACT_TO_EMAIL");
-  if (!from) missing.push("CONTACT_FROM_EMAIL");
-  if (!webhookUrl) missing.push("CONTACT_WEBHOOK_URL");
-  return { config: null, missing };
+  return null;
 }
 
 /* ------------------------------------------------------------------ */
@@ -158,8 +158,9 @@ async function deliverViaResend(
   input: ContactInput,
 ) {
   const { subject, text, html } = buildEmail(input);
+  const endpoint = process.env.RESEND_API_URL?.trim() || "https://api.resend.com/emails";
 
-  const response = await fetch("https://api.resend.com/emails", {
+  const response = await fetch(endpoint, {
     method: "POST",
     headers: {
       Authorization: `Bearer ${config.apiKey}`,
@@ -219,17 +220,8 @@ async function deliverViaWebhook(
 }
 
 /* ------------------------------------------------------------------ */
-/*  Route handlers                                                     */
+/*  Route handler                                                      */
 /* ------------------------------------------------------------------ */
-
-export async function GET() {
-  const { config, missing } = getDeliveryConfig();
-  return json({
-    configured: Boolean(config),
-    provider: config?.provider ?? null,
-    missing: config ? [] : missing,
-  });
-}
 
 export async function POST(request: Request) {
   const contentType = request.headers.get("content-type") ?? "";
@@ -287,13 +279,13 @@ export async function POST(request: Request) {
     );
   }
 
-  const { config } = getDeliveryConfig();
+  const config = getDeliveryConfig();
   if (!config) {
+    console.error("[contact] delivery unavailable: no email provider is configured");
     return json(
       {
-        error: "not_configured",
-        message:
-          "This form is not connected to a delivery service yet, so your message was not sent. Email delivery still needs to be configured on the server.",
+        error: "delivery_unavailable",
+        message: `Email delivery is unavailable right now. Please email ${site.email} directly.`,
       },
       503,
     );
@@ -314,8 +306,7 @@ export async function POST(request: Request) {
     return json(
       {
         error: "delivery_failed",
-        message:
-          "The message could not be delivered right now, so it was not sent. Please try again in a few minutes.",
+        message: `The message could not be delivered right now, so it was not sent. Please try again in a few minutes or email ${site.email} directly.`,
       },
       502,
     );

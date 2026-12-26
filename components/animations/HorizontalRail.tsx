@@ -14,8 +14,6 @@ export type RailItem = {
   category: string;
   cover: string;
   year: string;
-  brand: string | null;
-  isSample: boolean;
 };
 
 type HorizontalRailProps = {
@@ -158,11 +156,7 @@ export function HorizontalRail({ items, locale, copy }: HorizontalRailProps) {
                 <div className="relative aspect-[16/11] overflow-hidden rounded-[1.75rem] border border-line bg-mist">
                   <Image
                     src={item.cover}
-                    alt={
-                      item.brand
-                        ? fillTemplate(copy.previewAltBrand, { title: item.title, brand: item.brand })
-                        : fillTemplate(copy.previewAlt, { title: item.title })
-                    }
+                    alt={fillTemplate(copy.previewAlt, { title: item.title })}
                     fill
                     sizes="(min-width: 1024px) 460px, 80vw"
                     className="object-cover transition-transform duration-[1.1s] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.05]"
@@ -170,11 +164,6 @@ export function HorizontalRail({ items, locale, copy }: HorizontalRailProps) {
                   <span className="absolute left-4 top-4 rounded-full bg-paper/90 px-3 py-1.5 font-mono text-[0.625rem] uppercase tracking-[0.14em] text-ink backdrop-blur-sm">
                     {item.category}
                   </span>
-                  {item.isSample ? (
-                    <span className="absolute right-4 top-4 rounded-full border border-ink/10 bg-surface/90 px-3 py-1.5 font-mono text-[0.625rem] uppercase tracking-[0.14em] text-muted backdrop-blur-sm">
-                      {copy.sample}
-                    </span>
-                  ) : null}
                   <span className="absolute bottom-4 right-4 grid size-11 translate-y-2 place-items-center rounded-full bg-ink text-paper opacity-0 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-y-0 group-hover:opacity-100">
                     <ArrowUpRight aria-hidden="true" className="size-5" />
                   </span>
@@ -190,7 +179,7 @@ export function HorizontalRail({ items, locale, copy }: HorizontalRailProps) {
                     </h3>
                   </div>
                   <p className="mt-1 hidden max-w-[12rem] text-right text-[0.8125rem] leading-relaxed text-muted sm:block">
-                    {item.brand ? fillTemplate(copy.conceptFor, { brand: item.brand }) : item.category}
+                    {item.category}
                   </p>
                 </div>
               </Link>

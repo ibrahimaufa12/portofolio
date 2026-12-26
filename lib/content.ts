@@ -1,12 +1,6 @@
 import { cacheLife, cacheTag } from "next/cache";
-import {
-  getAdjacentProjects as getStaticAdjacentProjects,
-  getProjects as getStaticProjects,
-  projects as staticProjects,
-  type Project,
-  type ProjectVisual,
-} from "@/data/projects";
-import { getSeedPost, getSeedPosts, type BlogPost } from "@/data/blog";
+import type { Project, ProjectVisual } from "@/data/projects";
+import type { BlogPost } from "@/data/blog";
 import type { Locale } from "@/lib/i18n";
 import { getSupabaseReadClient, isSupabaseAdminConfigured, isSupabaseReadConfigured } from "@/lib/supabase";
 
@@ -18,8 +12,6 @@ export type DbProjectRow = {
   slug: string;
   status: "draft" | "published";
   sort_order: number;
-  is_sample: boolean;
-  demo_brand: string | null;
   year: string;
   visual: ProjectVisual;
   live_url: string | null;
@@ -101,8 +93,6 @@ export function projectRowToProject(row: DbProjectRow, locale: Locale): Project 
     slug: row.slug,
     title: pick(locale, row.title_en, row.title_id, row.slug),
     category: pick(locale, row.category_en, row.category_id),
-    isSample: row.is_sample,
-    demoBrand: row.demo_brand,
     summary: pick(locale, row.summary_en, row.summary_id),
     description: pick(locale, row.description_en, row.description_id),
     technologies: row.technologies ?? [],
@@ -125,6 +115,8 @@ export function projectRowToProject(row: DbProjectRow, locale: Locale): Project 
     results: locale === "id" ? row.results_id || row.results_en : row.results_en || row.results_id,
     desktopImage: row.desktop_image,
     mobileImage: row.mobile_image,
+    createdAt: row.created_at,
+    updatedAt: row.updated_at,
   };
 }
 
@@ -137,18 +129,20 @@ export function postRowToPost(row: DbPostRow, locale: Locale): BlogPost {
     cover: row.cover,
     tags: row.tags ?? [],
     publishedAt: row.published_at,
+    createdAt: row.created_at,
+    updatedAt: row.updated_at,
   };
 }
 
-/** Cached read of published project rows. `null` means Supabase is not configured. */
-async function loadPublishedProjectRows(): Promise<DbProjectRow[] | null> {
+/** Cached read of published project rows. Empty when Supabase is not configured or fails. */
+async function loadPublishedProjectRows(): Promise<DbProjectRow[]> {
   "use cache";
   cacheTag("projects");
   cacheLife("minutes");
 
-  if (!isSupabaseReadConfigured()) return null;
+  if (!isSupabaseReadConfigured()) return [];
   const supabase = getSupabaseReadClient();
-  if (!supabase) return null;
+  if (!supabase) return [];
 
   const { data, error } = await supabase
     .from("projects")
@@ -159,20 +153,20 @@ async function loadPublishedProjectRows(): Promise<DbProjectRow[] | null> {
 
   if (error) {
     console.error("[content] Failed to load projects from Supabase:", error.message);
-    return null;
+    return [];
   }
   return (data as DbProjectRow[]) ?? [];
 }
 
-/** Cached read of published blog rows. `null` means Supabase is not configured. */
-async function loadPublishedPostRows(): Promise<DbPostRow[] | null> {
+/** Cached read of published blog rows. Empty when Supabase is not configured or fails. */
+async function loadPublishedPostRows(): Promise<DbPostRow[]> {
   "use cache";
   cacheTag("blog");
   cacheLife("minutes");
 
-  if (!isSupabaseReadConfigured()) return null;
+  if (!isSupabaseReadConfigured()) return [];
   const supabase = getSupabaseReadClient();
-  if (!supabase) return null;
+  if (!supabase) return [];
 
   const { data, error } = await supabase
     .from("blog_posts")
@@ -183,15 +177,14 @@ async function loadPublishedPostRows(): Promise<DbPostRow[] | null> {
 
   if (error) {
     console.error("[content] Failed to load blog posts from Supabase:", error.message);
-    return null;
+    return [];
   }
   return (data as DbPostRow[]) ?? [];
 }
 
-/** Published projects for the public site (DB when configured, static seed otherwise). */
+/** Published projects for the public site, read from Supabase. */
 export async function getPublicProjects(locale: Locale): Promise<Project[]> {
   const rows = await loadPublishedProjectRows();
-  if (rows === null) return getStaticProjects(locale);
   return rows.map((row) => projectRowToProject(row, locale));
 }
 
@@ -204,34 +197,27 @@ export async function getPublicAdjacentProjects(
   locale: Locale,
   slug: string,
 ): Promise<{ previous: Project | null; next: Project | null }> {
-  const rows = await loadPublishedProjectRows();
-  if (rows === null) return getStaticAdjacentProjects(locale, slug);
-  const list = rows.map((row) => projectRowToProject(row, locale));
+  const list = await getPublicProjects(locale);
   const index = list.findIndex((project) => project.slug === slug);
-  if (index < 0) return { previous: null, next: null };
+  if (index < 0 || list.length <= 1) return { previous: null, next: null };
   return {
     previous: list[(index - 1 + list.length) % list.length],
     next: list[(index + 1) % list.length],
   };
 }
 
-/** Seed slugs used for static generation; new DB slugs render on demand. */
-export function getSeedProjectSlugs(): string[] {
-  return staticProjects.map((project) => project.slug);
-}
+/** Placeholder slug keeps Cache Components build validation happy when the DB is empty. */
+export const PLACEHOLDER_SLUG = "__placeholder__";
 
-/** Published blog posts (DB when configured, seed posts otherwise). */
+/** Published blog posts, read from Supabase. */
 export async function getPublicPosts(locale: Locale): Promise<BlogPost[]> {
   const rows = await loadPublishedPostRows();
-  if (rows === null) return getSeedPosts(locale);
   return rows.map((row) => postRowToPost(row, locale));
 }
 
 export async function getPublicPost(locale: Locale, slug: string): Promise<BlogPost | null> {
-  const rows = await loadPublishedPostRows();
-  if (rows === null) return getSeedPost(locale, slug);
-  const found = rows.find((row) => row.slug === slug);
-  return found ? postRowToPost(found, locale) : null;
+  const posts = await getPublicPosts(locale);
+  return posts.find((post) => post.slug === slug) ?? null;
 }
 
 export function isContentDbAdminReady(): boolean {

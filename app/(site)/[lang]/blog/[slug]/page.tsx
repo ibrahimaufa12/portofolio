@@ -7,12 +7,13 @@ import { ArrowLeft, CalendarDays, Clock } from "lucide-react";
 import { Reveal } from "@/components/animations/Reveal";
 import { BlogBody } from "@/components/blog/BlogBody";
 import { CtaPanel } from "@/components/ui/CtaPanel";
-import { getPublicPost } from "@/lib/content";
-import { seedBlogPosts } from "@/data/blog";
+import { getPublicPost, getPublicPosts, PLACEHOLDER_SLUG } from "@/lib/content";
 import { site } from "@/data/site-config";
 import { getDictionary } from "@/data/i18n";
 import { fillTemplate, isLocale, localePath, type Locale } from "@/lib/i18n";
-import { pageMetadata } from "@/lib/seo";
+import { absoluteUrl, pageMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { breadcrumbJsonLd, personId, websiteId } from "@/lib/structured-data";
 
 type PageParams = { params: Promise<{ lang: string; slug: string }> };
 
@@ -21,8 +22,10 @@ async function resolveLocale(lang: string): Promise<Locale> {
   return lang;
 }
 
-export function generateStaticParams() {
-  return seedBlogPosts.map((post) => ({ slug: post.slug }));
+export async function generateStaticParams() {
+  const posts = await getPublicPosts("en");
+  if (posts.length === 0) return [{ slug: PLACEHOLDER_SLUG }];
+  return posts.map((post) => ({ slug: post.slug }));
 }
 
 export async function generateMetadata({ params }: PageParams): Promise<Metadata> {
@@ -30,7 +33,12 @@ export async function generateMetadata({ params }: PageParams): Promise<Metadata
   const locale = isLocale(lang) ? lang : "en";
   const dict = getDictionary(locale);
   const post = await getPublicPost(locale, slug);
-  if (!post) return { title: dict.notFound.metaTitle };
+  if (!post) {
+    return {
+      title: dict.notFound.metaTitle,
+      robots: { index: false, follow: false },
+    };
+  }
 
   return pageMetadata({
     locale,
@@ -38,7 +46,13 @@ export async function generateMetadata({ params }: PageParams): Promise<Metadata
     title: post.title,
     description: post.excerpt,
     image: post.cover ?? undefined,
-    article: true,
+    article: {
+      publishedTime: post.publishedAt ?? post.createdAt,
+      modifiedTime: post.updatedAt,
+      authors: [site.name],
+      section: "Blog",
+      tags: post.tags,
+    },
     siteName: `${site.name} — ${site.mark}`,
   });
 }
@@ -64,9 +78,36 @@ export default async function BlogArticlePage({ params }: PageParams) {
 
   const date = formatDate(post.publishedAt, locale);
   const readMinutes = Math.max(1, Math.round(post.body.split(/\s+/).length / 180));
+  const pageUrl = absoluteUrl(localePath(locale, `/blog/${post.slug}`));
+  const jsonLd = [
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "@id": `${pageUrl}#article`,
+      headline: post.title,
+      description: post.excerpt,
+      image: [absoluteUrl(post.cover ?? "/og.jpg")],
+      datePublished: post.publishedAt ?? post.createdAt,
+      dateModified: post.updatedAt,
+      author: { "@id": personId },
+      publisher: { "@id": personId },
+      mainEntityOfPage: { "@type": "WebPage", "@id": pageUrl },
+      inLanguage: locale === "id" ? "id-ID" : "en-US",
+      articleSection: "Blog",
+      keywords: post.tags.join(", "),
+      wordCount: post.body.trim().split(/\s+/).length,
+      isPartOf: { "@id": websiteId },
+    },
+    breadcrumbJsonLd(locale, [
+      { name: dict.nav.items.about, path: "/" },
+      { name: dict.nav.items.blog, path: "/blog" },
+      { name: post.title, path: `/blog/${post.slug}` },
+    ]),
+  ];
 
   return (
     <>
+      <JsonLd data={jsonLd} />
       <article className="relative overflow-hidden pt-[7.5rem] lg:pt-40">
         <div className="container-page">
           <Link

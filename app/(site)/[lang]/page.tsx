@@ -12,7 +12,9 @@ import { getPublicProjects } from "@/lib/content";
 import { site } from "@/data/site-config";
 import { getDictionary } from "@/data/i18n";
 import { isLocale, localePath, type Locale } from "@/lib/i18n";
-import { pageMetadata } from "@/lib/seo";
+import { absoluteUrl, pageMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { breadcrumbJsonLd, personId, websiteId } from "@/lib/structured-data";
 
 type PageParams = { params: Promise<{ lang: string }> };
 
@@ -56,12 +58,26 @@ export default async function HomePage({ params }: PageParams) {
     category: project.category,
     cover: project.cover,
     year: project.year,
-    brand: project.demoBrand,
-    isSample: project.isSample,
   }));
+
+  const pageUrl = absoluteUrl(localePath(locale, "/"));
+  const homeJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    "@id": `${pageUrl}#page`,
+    url: pageUrl,
+    name: dict.meta.home.title,
+    description: dict.meta.home.description,
+    inLanguage: locale === "id" ? "id-ID" : "en-US",
+    isPartOf: { "@id": websiteId },
+    about: { "@id": personId },
+    mainEntity: { "@id": personId },
+    breadcrumb: breadcrumbJsonLd(locale, [{ name: dict.nav.items.about, path: "/" }]),
+  };
 
   return (
     <>
+      <JsonLd data={homeJsonLd} />
       <Hero locale={locale} dict={dict} />
 
       <div className="border-y border-line bg-paper py-5 text-ink sm:py-6">
@@ -73,9 +89,11 @@ export default async function HomePage({ params }: PageParams) {
       <TechStack copy={dict.home.techStack} />
       <Process locale={locale} copy={dict.home.process} />
 
-      <div className="border-t border-line">
-        <HorizontalRail items={railItems} locale={locale} copy={dict.home.rail} />
-      </div>
+      {railItems.length > 0 ? (
+        <div className="border-t border-line">
+          <HorizontalRail items={railItems} locale={locale} copy={dict.home.rail} />
+        </div>
+      ) : null}
 
       <div className="pb-20 pt-20 sm:pb-24 sm:pt-24 lg:pb-28 lg:pt-28">
         <CtaPanel

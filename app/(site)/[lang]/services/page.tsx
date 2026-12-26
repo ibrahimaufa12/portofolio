@@ -7,7 +7,6 @@ import {
   Clock,
   Info,
   Minus,
-  Puzzle,
   Sparkles,
 } from "lucide-react";
 
@@ -22,7 +21,9 @@ import { LogoMark } from "@/components/navigation/Logo";
 import { site } from "@/data/site-config";
 import { getDictionary } from "@/data/i18n";
 import { isLocale, localePath, type Locale } from "@/lib/i18n";
-import { pageMetadata } from "@/lib/seo";
+import { absoluteUrl, pageMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { breadcrumbJsonLd, businessId, websiteId } from "@/lib/structured-data";
 import { cn } from "@/lib/utils";
 
 type PageParams = { params: Promise<{ lang: string }> };
@@ -52,9 +53,54 @@ export default async function ServicesPage({ params }: PageParams) {
   const dict = getDictionary(locale);
   const s = dict.services;
   const { packages, comparison, addons, timeline, faq } = s;
+  const pageUrl = absoluteUrl(localePath(locale, "/services"));
+  const jsonLd = [
+    {
+      "@context": "https://schema.org",
+      "@type": "Service",
+      "@id": `${pageUrl}#service`,
+      name: dict.meta.services.title,
+      description: dict.meta.services.description,
+      url: pageUrl,
+      provider: { "@id": businessId },
+      areaServed: { "@type": "Country", name: "Indonesia" },
+      hasOfferCatalog: {
+        "@type": "OfferCatalog",
+        name: s.packages.label,
+        itemListElement: packages.items.map((pkg) => ({
+          "@type": "Offer",
+          name: pkg.name,
+          description: pkg.summary,
+          priceCurrency: "IDR",
+          price: pkg.priceLabel.replace(/[^\d]/g, ""),
+          url: `${pageUrl}#packages`,
+          itemOffered: {
+            "@type": "Service",
+            name: pkg.name,
+            description: pkg.audience,
+          },
+        })),
+      },
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "@id": `${pageUrl}#page`,
+      url: pageUrl,
+      name: dict.meta.services.title,
+      description: dict.meta.services.description,
+      inLanguage: locale === "id" ? "id-ID" : "en-US",
+      isPartOf: { "@id": websiteId },
+    },
+    breadcrumbJsonLd(locale, [
+      { name: dict.nav.items.about, path: "/" },
+      { name: dict.nav.items.services, path: "/services" },
+    ]),
+  ];
 
   return (
     <>
+      <JsonLd data={jsonLd} />
       <PageHero
         index={s.hero.index}
         eyebrow={s.hero.eyebrow}
@@ -225,12 +271,9 @@ export default async function ServicesPage({ params }: PageParams) {
         </div>
 
         <Reveal y={18} className="mt-8 lg:mt-12">
-          <div className="flex flex-col gap-3 rounded-[1.5rem] border border-line bg-surface px-5 py-4 text-[0.875rem] leading-relaxed text-muted sm:flex-row sm:items-start sm:gap-4 sm:px-6">
+          <div className="flex items-start gap-3 rounded-[1.5rem] border border-line bg-surface px-5 py-4 text-[0.875rem] leading-relaxed text-muted sm:gap-4 sm:px-6">
             <Info aria-hidden="true" className="mt-0.5 hidden size-4 shrink-0 text-accent-strong sm:block" />
             <p className="flex-1">{s.packages.priceNote}</p>
-            <p className="shrink-0 font-mono text-[0.625rem] uppercase tracking-[0.14em] text-amber">
-              {s.packages.editable}
-            </p>
           </div>
         </Reveal>
       </section>
@@ -362,10 +405,7 @@ export default async function ServicesPage({ params }: PageParams) {
                 <p className="mt-5 max-w-md text-[1.0125rem] leading-[1.75] text-muted">
                   {addons.intro}
                 </p>
-                <p className="mt-5 inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3.5 py-2 font-mono text-[0.625rem] uppercase tracking-[0.14em] text-muted">
-                  <Puzzle aria-hidden="true" className="size-3.5 text-accent-strong" />
-                  {addons.editable}
-                </p>
+
               </div>
             </div>
 

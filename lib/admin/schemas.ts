@@ -58,8 +58,6 @@ export const projectFormSchema = z.object({
   slug: slugSchema,
   status: z.enum(["draft", "published"]),
   sort_order: z.coerce.number().int().min(0).max(9999),
-  is_sample: z.boolean(),
-  demo_brand: z.string().trim().max(120),
   year: z.string().trim().min(1, "Year is required.").max(20),
   visual: z.enum(PROJECT_VISUALS),
   live_url: liveUrlSchema,

@@ -81,9 +81,6 @@ export default async function AdminProjectsPage({ searchParams }: PageProps) {
                 </td>
                 <td className="px-5 py-4 text-[0.8125rem] text-muted">
                   <span className="capitalize">{row.visual}</span>
-                  {row.is_sample ? (
-                    <span className="ml-2 rounded-full bg-mist px-2 py-0.5 font-mono text-[0.5625rem] uppercase tracking-[0.1em] text-muted">Sample</span>
-                  ) : null}
                 </td>
                 <td className="px-5 py-4 font-mono text-[0.8125rem] text-muted">{row.sort_order}</td>
                 <td className="px-5 py-4">

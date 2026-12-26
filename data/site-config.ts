@@ -2,6 +2,8 @@
  * Locale-independent site configuration. Translatable site copy (role,
  * description, tagline, availability labels…) lives in `data/i18n`.
  */
+const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL?.trim() || "https://ibraf.com").replace(/\/+$/, "");
+
 export const site = {
   name: "Ibrahim Aufa",
   mark: "IBRAF",
@@ -9,11 +11,11 @@ export const site = {
 
   email: "ibrahimaufa.03@gmail.com",
 
-  url: "https://ibraf.com",
+  url: siteUrl,
   available: true,
   copyrightYear: "2026",
 
-  contentUpdated: "2026-12-21",
+  contentUpdated: "2026-12-26",
   portrait: "/images/portrait.png",
 } as const;
 

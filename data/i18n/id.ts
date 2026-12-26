@@ -16,7 +16,7 @@ export const id: Dictionary = {
     work: {
       title: "Karya Saya",
       description:
-        "Galeri pilihan konsep dan hasil karya website di berbagai kategori: website bisnis, landing page, e-commerce, website perusahaan, portofolio, dan aplikasi web kustom.",
+        "Galeri pilihan website dan aplikasi web di berbagai kategori: website bisnis, landing page, e-commerce, website perusahaan, portofolio, dan aplikasi web kustom.",
     },
     services: {
       title: "Layanan & Harga",
@@ -100,9 +100,7 @@ export const id: Dictionary = {
   footer: {
     services: "Layanan",
     connect: "Terhubung",
-    notLinked: "Belum ditautkan",
     rights: "© {year} {name}. Hak cipta dilindungi.",
-    builtWith: "Dibangun dengan Next.js, Tailwind CSS & Motion.",
   },
 
   notFound: {
@@ -139,9 +137,11 @@ export const id: Dictionary = {
       },
     },
     heroVisual: {
-      browserLabel: "ibraf — karya pilihan",
-      landingAlt: "Pratinjau konsep landing page Pockit",
-      portfolioAlt: "Pratinjau konsep portofolio Mira Sutedja",
+      browserLabel: "ibraf — desain & pengembangan",
+      designLabel: "Desain antarmuka",
+      designNote: "Tipografi, jarak, dan hierarki konten yang jelas.",
+      buildLabel: "Build produksi",
+      buildNote: "Halaman cepat, komponen aksesibel, dan metadata yang bersih.",
       badge: "Portofolio — Vol. 2026",
     },
     about: {
@@ -287,11 +287,7 @@ export const id: Dictionary = {
       all: "Semua studi kasus",
       scroll: "Gulir untuk menjelajah",
       projectsUnit: "proyek",
-      sample: "Sampel",
-      conceptFor: "Konsep untuk {brand}",
       previewAlt: "Pratinjau desain {title}",
-      previewAltBrand: "Pratinjau desain {title} untuk {brand}",
-      coverAlt: "Pratinjau desain {title}",
       viewCursor: "Lihat",
     },
     cta: {
@@ -317,8 +313,12 @@ export const id: Dictionary = {
         builtWith: "Dibangun dengan",
         builtWithValue: "Next.js, React & TypeScript",
         status: "Status",
-        statusValue: "Konsep sampel — menerima proyek baru",
+        statusValue: "Terbuka untuk proyek baru",
       },
+    },
+    empty: {
+      title: "Proyek pilihan sedang disiapkan.",
+      text: "Studi kasus baru sedang disiapkan. Sementara itu, ceritakan proyek Anda dan mari lihat apakah kita cocok.",
     },
     cta: {
       eyebrow: "Ada yang terasa cocok?",
@@ -336,17 +336,11 @@ export const id: Dictionary = {
     showing: "Menampilkan {visible} dari {total} proyek",
     liveWebsite: "Website Langsung",
     liveAria: "Kunjungi website {title} yang sudah live (terbuka di tab baru)",
-    notLinked: "Website live belum ditautkan",
     viewDetails: "Lihat Detail",
     viewAria: "Lihat detail untuk {title}",
-    conceptFor: "Konsep untuk {brand}",
-    sample: "Sampel",
     techAria: "Teknologi yang digunakan",
     coverAlt: "Pratinjau desain website {title}",
-    coverAltBrand: "Pratinjau desain website {title} untuk {brand}",
-    emptyBefore: "Belum ada proyek di kategori ini. Karya baru ditambahkan ke ",
-    emptyCode: "data/projects.ts",
-    emptyAfter: " begitu rilis.",
+    empty: "Belum ada proyek di kategori ini.",
     showAll: "Tampilkan semua proyek",
     cursorView: "Lihat",
     durationType: "{duration} · {type}",
@@ -372,13 +366,15 @@ export const id: Dictionary = {
       viewCaseStudy: "Lihat Studi Kasus",
       viewAria: "Lihat studi kasus {title}",
       coverAlt: "Pratinjau desain website {title}",
-      coverAltBrand: "Pratinjau desain website {title} untuk {brand}",
-      sample: "Sampel",
       techAria: "Teknologi yang digunakan",
       duration: "Durasi",
       projectType: "Jenis proyek",
       industry: "Industri",
       viewCursor: "Lihat",
+    },
+    empty: {
+      title: "Studi kasus sedang disiapkan.",
+      text: "Penulisan mendalam sedang disiapkan. Sementara itu, jelajahi layanan atau mulai percakapan tentang proyek Anda.",
     },
     cta: {
       eyebrow: "Proyek Anda berikutnya",
@@ -390,37 +386,12 @@ export const id: Dictionary = {
     },
   },
 
-  sampleNotice: {
-    title: "Studi kasus sampel.",
-    noBrand: "Entri ini memakai merek demo fiktif; ",
-    withBrand: "{brand} adalah merek demo fiktif; ",
-    detail:
-      "salinan, mockup, dan angka apa pun di bawah adalah placeholder templat yang dibuat untuk menunjukkan tata letaknya. Ganti di ",
-    code: "data/projects.ts",
-    detailAfter:
-      " dengan proyek nyata yang Anda punya izin untuk ditampilkan, lalu set ",
-    flag: "isSample",
-    detailEnd: " menjadi false.",
-    compact: "konten templat untuk diganti.",
-  },
-
-  disabledAction: {
-    title:
-      "URL live belum ditautkan. Tambahkan alamat aslinya di data/projects.ts saat situsnya sudah online.",
-  },
-
   caseStudy: {
-    metaNotFound: "Studi kasus tidak ditemukan",
     hero: {
       index: "Studi kasus",
       eyebrow: "{category} · {year}",
       visitLive: "Kunjungi situs live",
       discussSimilar: "Diskusikan proyek serupa",
-      notLinked: "Website live belum ditautkan",
-      sampleNoLive:
-        "Sampel ini memakai merek demo fiktif, jadi tidak ada situs live untuk dikunjungi. Saat Anda menggantinya dengan proyek nyata, tambahkan URL-nya ke liveUrl di data/projects.ts dan tombol ini akan menjadi tautan yang berfungsi.",
-      nonSampleNoLive:
-        "URL live belum ditambahkan. Set liveUrl di data/projects.ts untuk mengaktifkan tautan ini.",
     },
     metaLabels: {
       industry: "Industri",
@@ -429,10 +400,7 @@ export const id: Dictionary = {
       role: "Peran",
       year: "Tahun",
     },
-    coverAlt: "{title} konsep — halaman beranda desktop",
-    coverAltBrand: "{title} konsep — halaman beranda desktop untuk {brand}",
-    coverCaptionSample:
-      "Mockup konsep yang dibuat untuk templat ini — bukan tangkapan layar situs klien yang live.",
+    coverAlt: "{title} — halaman beranda desktop",
     coverCaptionReal: "Halaman beranda desktop.",
     tocTitle: "Di halaman ini",
     toc: {
@@ -463,20 +431,8 @@ export const id: Dictionary = {
     desktopCaption: "Desktop — halaman beranda",
     mobileCaption: "Ponsel — halaman beranda",
     desktopAlt: "Tata letak desktop {title}",
-    desktopAltBrand: "Tata letak desktop {title} untuk {brand}",
     mobileAlt: "Tata letak ponsel {title}",
-    mobileAltBrand: "Tata letak ponsel {title} untuk {brand}",
-    screenshotsPlaceholder:
-      "Tangkapan layar akan ditambahkan saat proyek siap untuk dibagikan.",
-    sampleScreenshotsNote:
-      "Pratinjau ini adalah mockup desain dari merek demo fiktif, dirender untuk templat ini — bukan tangkapan layar situs klien yang live.",
-    resultsClientNote: "Hasil terverifikasi yang diberikan klien untuk proyek ini.",
-    noResultsNoteBefore:
-      "Belum ada hasil terverifikasi yang dipublikasikan untuk proyek ini, jadi tidak ada bagian Hasil. Saat Anda bisa menunjukkan angka nyata, tambahkan ke ",
-    codeResults: "results",
-    noResultsNoteMiddle: " di ",
-    codeProjects: "data/projects.ts",
-    noResultsNoteAfter: " dan bagian itu akan muncul otomatis.",
+    resultsClientNote: "Hasil yang dilaporkan untuk proyek ini.",
     prev: "Sebelumnya",
     next: "Berikutnya",
     techRoles: {
@@ -518,7 +474,6 @@ export const id: Dictionary = {
       titleItalic: "Sisanya kita sempurnakan bersama.",
       mostChosen: "Paling dipilih",
       investment: "Investasi",
-      editable: "Harga adalah placeholder yang bisa diedit",
       ctaAriaSuffix: " — buka formulir kontak",
       items: [
         {
@@ -612,7 +567,6 @@ export const id: Dictionary = {
       titleItalic: "dihargai terpisah.",
       intro:
         "Tidak setiap proyek membutuhkannya. Saat proyek Anda membutuhkan, semuanya dicantumkan sebagai item terpisah agar Anda bisa melihat persis untuk apa Anda membayar.",
-      editable: "Angka adalah placeholder yang bisa diedit",
       items: [
         {
           name: "Halaman tambahan",
@@ -741,21 +695,10 @@ export const id: Dictionary = {
       responseLabel: "Waktu respons tipikal",
       locationLabel: "Lokasi kerja",
       locationValue: "Berbasis di Indonesia · bekerja secara remote",
-      noteBefore: "Waktu respons dan ketersediaan bisa diedit di ",
-      noteCode: "data/site-config.ts",
-      noteAfter:
-        ". Anda akan mendapat balasan nyata dari saya, bukan balasan otomatis.",
+      note: "Anda akan mendapat balasan nyata dari saya, bukan balasan otomatis.",
     },
     channels: {
       eyebrow: "Cara lain menghubungi saya",
-      notLinked: "Belum ditautkan",
-      unlinkedAll:
-        "Belum ada kanal langsung yang ditautkan, jadi formulir kontak di atas adalah cara yang berfungsi untuk menghubungi saya. Tambahkan alamat aslinya di ",
-      unlinkedPartial:
-        "Kanal bertanda “Belum ditautkan” menunggu alamat aslinya. Tambahkan masing-masing di ",
-      code: "data/site-config.ts",
-      unlinkedEndAll: " agar semuanya menjadi tautan yang berfungsi.",
-      unlinkedEndPartial: " agar menjadi tautan yang berfungsi.",
     },
     closing: {
       eyebrow: "Sebelum Anda mengirim",
@@ -781,16 +724,6 @@ export const id: Dictionary = {
       textAfter: " {responseTimeInline}.",
       another: "Kirim pesan lain",
       browseWork: "Lihat karya saya",
-    },
-    notConfigured: {
-      title: "Formulir ini belum terhubung ke layanan email.",
-      part1:
-        "Pesan yang dikirim dari sini tidak akan terkirim sampai pengiriman dikonfigurasi di server: set ",
-      part2: ", ",
-      part3: " dan ",
-      part4: ", atau ",
-      part5: ". Lihat ",
-      part6: " dan README. Tidak ada yang Anda ketik di sini yang disimpan.",
     },
     interest: {
       prefix: "Tertarik pada: ",
@@ -843,9 +776,6 @@ export const id: Dictionary = {
     },
     error: {
       title: "Pesan Anda tidak terkirim.",
-      devNoteBefore: "Catatan developer: konfigurasikan Resend atau webhook (lihat ",
-      devNoteCode: ".env.example",
-      devNoteAfter: "), lalu kirim lagi. Tidak ada yang disimpan.",
     },
     footer: {
       privacy:
@@ -856,14 +786,14 @@ export const id: Dictionary = {
     },
     errors: {
       validation: "Perbaiki kolom yang ditandai lalu kirim formulir lagi.",
-      notConfigured:
-        "Formulir ini belum terhubung ke layanan pengiriman, jadi pesan Anda tidak terkirim.",
       rateLimited:
         "Terlalu banyak pesan dari koneksi ini. Tunggu beberapa menit lalu coba lagi.",
+      unavailable:
+        "Pengiriman email sedang tidak tersedia. Silakan kirim email langsung ke {email} dan saya akan membalas dalam dua hari kerja.",
       fallback:
-        "Terjadi kesalahan dan pesan Anda tidak terkirim. Coba lagi dalam beberapa menit.",
+        "Terjadi kesalahan dan pesan Anda tidak terkirim. Coba lagi dalam beberapa menit atau kirim email langsung ke {email}.",
       network:
-        "Kesalahan jaringan — pesan Anda tidak terkirim. Periksa koneksi Anda lalu coba lagi.",
+        "Kesalahan jaringan — pesan Anda tidak terkirim. Periksa koneksi Anda lalu coba lagi, atau kirim email langsung ke {email}.",
     },
     validation: {
       nameMin: "Masukkan nama lengkap Anda.",
@@ -907,8 +837,8 @@ export const id: Dictionary = {
     invalidRequest: "Permintaan tidak dapat dibaca.",
     invalidJson: "Isi permintaan bukan JSON yang valid.",
     validationError: "Periksa kolom yang ditandai lalu coba lagi.",
-    notConfigured:
-      "Formulir ini belum terhubung ke layanan pengiriman, jadi pesan Anda tidak terkirim. Pengiriman email masih perlu dikonfigurasi di server.",
+    deliveryUnavailable:
+      "Pengiriman email sedang tidak tersedia. Silakan gunakan alamat email langsung.",
     deliveryFailed:
       "Pesan tidak dapat dikirim saat ini, jadi tidak terkirim. Coba lagi dalam beberapa menit.",
     success: "Pesan terkirim.",

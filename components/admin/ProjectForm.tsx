@@ -48,7 +48,6 @@ function valuesFromRow(row?: AdminProjectRow | null): Record<string, string> {
     slug: row?.slug ?? "",
     status: row?.status ?? "draft",
     sort_order: String(row?.sort_order ?? 0),
-    demo_brand: row?.demo_brand ?? "",
     year: row?.year ?? String(new Date().getFullYear()),
     visual: row?.visual ?? "business",
     live_url: row?.live_url ?? "",
@@ -223,36 +222,14 @@ export function ProjectForm({ row }: { row?: AdminProjectRow | null }) {
         </div>
 
         <div className="mt-6 grid gap-5 border-t border-line pt-6 sm:grid-cols-2">
-          <label className="flex cursor-pointer items-start gap-3 rounded-xl border border-line bg-paper px-4 py-3.5">
-            <input
-              type="checkbox"
-              name="is_sample"
-              defaultChecked={row?.is_sample ?? false}
-              className="mt-0.5 size-4 accent-[var(--c-accent-strong)]"
-            />
-            <span>
-              <span className="block text-[0.8125rem] font-semibold text-ink">Sample / demo project</span>
-              <span className="mt-1 block text-[0.75rem] leading-relaxed text-muted">
-                Shows the “Sample” notice and asks visitors not to treat it as a live client result.
-              </span>
-            </span>
-          </label>
-          <TextInput
-            name="demo_brand"
-            label="Demo brand (optional)"
-            defaultValue={values.demo_brand}
-            error={errors.demo_brand}
-            hint="Displayed in the sample disclosure when this is a concept brand."
-            placeholder="e.g. Northwind Supply"
-          />
           <TextInput
             name="live_url"
             label="Live URL (optional)"
             type="url"
             defaultValue={values.live_url}
             error={errors.live_url}
-            hint="Leave blank to show “not linked” instead of a visit button."
-            placeholder="https://example.com"
+            hint="When set, a Visit live site button appears on the case study page."
+            placeholder="https://yourproject.com"
           />
           <TextInput
             name="technologies"

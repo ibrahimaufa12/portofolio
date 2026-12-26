@@ -7,6 +7,9 @@ import { site, socials } from "@/data/site-config";
 import { getDictionary } from "@/data/i18n";
 import { isLocale, locales, fillTemplate, type Locale } from "@/lib/i18n";
 import { isPublishableHref } from "@/lib/utils";
+import { absoluteUrl } from "@/lib/seo";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { businessId, personId, websiteId } from "@/lib/structured-data";
 import { Providers } from "@/components/providers/Providers";
 import { SmoothScroll } from "@/components/providers/SmoothScroll";
 import { Preloader } from "@/components/animations/Preloader";
@@ -55,15 +58,31 @@ export async function generateMetadata({ params }: LayoutParams): Promise<Metada
     applicationName: `${site.mark} Portfolio`,
     authors: [{ name: site.name, url: site.url }],
     creator: site.name,
-    keywords: [
-      "freelance web developer",
-      "web developer Indonesia",
-      "Next.js developer",
-      "React developer",
-      "landing page",
-      "company profile website",
-      "custom web application",
-    ],
+    publisher: site.name,
+    category: "technology",
+    manifest: "/manifest.webmanifest",
+    keywords:
+      locale === "id"
+        ? [
+            "web developer lepas",
+            "jasa pembuatan website",
+            "web developer Indonesia",
+            "Next.js developer",
+            "React developer",
+            "landing page",
+            "company profile",
+            "aplikasi web kustom",
+          ]
+        : [
+            "freelance web developer",
+            "web developer Indonesia",
+            "Next.js developer",
+            "React developer",
+            "landing page",
+            "company profile website",
+            "custom web application",
+            "website developer Indonesia",
+          ],
     openGraph: {
       type: "website",
       locale: locale === "id" ? "id_ID" : "en_US",
@@ -126,27 +145,59 @@ export default async function RootLayout({
     .map((social) => social.href)
     .filter((href): href is string => Boolean(href) && isPublishableHref(href) && href.startsWith("http"));
 
-  const personJsonLd = {
+  const serviceTypes = dict.services.packages.items.map((pkg) => pkg.name);
+  const jsonLdGraph = {
     "@context": "https://schema.org",
-    "@type": "Person",
-    name: site.name,
-    alternateName: site.mark,
-    jobTitle: dict.site.role,
-    description: dict.site.description,
-    url: site.url,
-    address: { "@type": "PostalAddress", addressCountry: "ID" },
-    knowsAbout: ["Web Development", "Next.js", "React", "TypeScript", "Tailwind CSS", "Node.js"],
-    ...(sameAs.length > 0 ? { sameAs } : {}),
-  };
-
-  const websiteJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "WebSite",
-    name: `${site.name} — ${site.mark}`,
-    url: site.url,
-    inLanguage: locale === "id" ? "id-ID" : "en-US",
-    description: dict.site.description,
-    author: { "@type": "Person", name: site.name },
+    "@graph": [
+      {
+        "@type": "Person",
+        "@id": personId,
+        name: site.name,
+        alternateName: site.mark,
+        jobTitle: dict.site.role,
+        description: dict.site.description,
+        url: site.url,
+        image: absoluteUrl(site.portrait),
+        email: site.email,
+        address: { "@type": "PostalAddress", addressCountry: "ID" },
+        knowsAbout: [
+          "Web Development",
+          "Next.js",
+          "React",
+          "TypeScript",
+          "Tailwind CSS",
+          "Node.js",
+          "SEO",
+        ],
+        knowsLanguage: ["English", "Indonesian"],
+        ...(sameAs.length > 0 ? { sameAs } : {}),
+      },
+      {
+        "@type": "WebSite",
+        "@id": websiteId,
+        name: `${site.name} — ${site.mark}`,
+        url: site.url,
+        inLanguage: locale === "id" ? "id-ID" : "en-US",
+        description: dict.site.description,
+        publisher: { "@id": personId },
+        author: { "@id": personId },
+      },
+      {
+        "@type": "ProfessionalService",
+        "@id": businessId,
+        name: `${site.name} — ${site.mark}`,
+        description: dict.site.description,
+        url: site.url,
+        image: absoluteUrl("/og.jpg"),
+        founder: { "@id": personId },
+        areaServed: { "@type": "Country", name: "Indonesia" },
+        email: site.email,
+        priceRange: "$$",
+        availableLanguage: ["English", "Indonesian"],
+        serviceType: serviceTypes,
+        sameAs,
+      },
+    ],
   };
 
   const statusLine = fillTemplate(dict.nav.statusLine, {
@@ -162,6 +213,12 @@ export default async function RootLayout({
       className={`${manrope.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable}`}
     >
       <head>
+        <link
+          rel="alternate"
+          type="application/rss+xml"
+          title={`${site.name} — Blog`}
+          href={absoluteUrl("/blog/rss.xml")}
+        />
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <script dangerouslySetInnerHTML={{ __html: introScript }} />
         <noscript>
@@ -196,14 +253,7 @@ export default async function RootLayout({
           <Footer locale={locale} dict={dict} />
         </Providers>
 
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
-        />
+        <JsonLd data={jsonLdGraph} />
       </body>
     </html>
   );

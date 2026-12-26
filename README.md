@@ -1,200 +1,174 @@
 # IBRAF — Ibrahim Aufa Portfolio
 
-A production-ready portfolio for **Ibrahim Aufa**, a freelance web developer based in Indonesia. Bright, editorial, Swiss-inspired design with restrained motion, a filterable work gallery, full case studies, transparent service pricing and a contact form with real server-side delivery.
+Portfolio dan website layanan untuk **Ibrahim Aufa**, freelance web developer di Indonesia. Dibangun dengan **Next.js 16 (App Router)**, **React 19**, **TypeScript**, **Tailwind CSS v4**, **Motion**, **GSAP**, **Lenis**, dan **Lucide**.
 
-Built with **Next.js 16 (App Router)**, **React 19**, **TypeScript**, **Tailwind CSS v4**, **Motion**, **GSAP**, **Lenis** and **Lucide**. The public site is bilingual (English at `/`, Indonesian at `/id`), has a light/dark palette inversion, and includes a password-protected admin dashboard backed by Supabase for work/case studies and blog posts.
+Fitur utama:
+
+- Bilingual: English di `/` (default) dan Bahasa Indonesia di `/id/...`.
+- Dark mode dengan pembalikan palet Warm Ivory / Soft Lime / Charcoal / Pure White.
+- Halaman Work, Case Studies, Blog, Services, Contact, dan 404 yang terlokalisasi.
+- Admin dashboard berpassword di `/admin` (English-only, `noindex`, di luar routing locale) untuk mengelola project/case study dan blog melalui Supabase.
+- Upload gambar ke Supabase Storage (`portfolio-media`) dari admin.
+- Contact form yang mengirim email langsung ke `ibrahimaufa.03@gmail.com` melalui Resend (atau webhook alternatif) tanpa menyimpan pesan di server.
+- SEO lengkap: metadata per halaman, canonical, hreflang `en`/`id`/`x-default`, Open Graph, Twitter Card, JSON-LD (Person, WebSite, ProfessionalService, ProfilePage, CollectionPage/ItemList, Article, BlogPosting, Service, ContactPage, BreadcrumbList), sitemap, robots, RSS, manifest, dan security headers.
 
 ---
 
-## Quick start
+## 1. Menjalankan lokal
+
+Prasyarat: **Node.js 20.9+** dan npm.
 
 ```bash
 npm install
-npm run dev      # http://localhost:3000
-npm run build    # production build
-npm run start    # serve the production build
+cp .env.example .env.local   # lalu isi nilainya (lihat langkah di bawah)
+npm run dev                  # http://localhost:3000
+```
+
+Perintah lain:
+
+```bash
+npm run build    # build produksi
+npm run start    # jalankan hasil build
 npm run lint     # eslint
+npx tsc --noEmit # typecheck
 ```
 
-Node 20.9+ is recommended. The contact form works out of the box for review, but it deliberately reports **"not connected"** until you configure a delivery provider (see [Contact form](#contact-form)).
+Jika `.env.local` belum ada, salin dari `.env.example`. File `.env.local` sudah di-ignore oleh git.
 
 ---
 
-## Pages
+## 2. Setup Supabase (database, admin, upload gambar)
 
-| Route | What it is |
-| --- | --- |
-| `/` | About: hero, about me + portrait, 6 skills, interactive tech stack, 6-step process, pinned horizontal "Selected work" rail, closing CTA. |
-| `/case-studies` | Editorial index of all projects with cover, industry, description, tech, duration, project type and link to the full study. |
-| `/case-studies/[slug]` | Full case study: overview, problem, goals, research & strategy, design direction, development, final solution, desktop & mobile screenshots, results (only when `results` is set), technologies, prev/next navigation. |
-| `/work` | Asymmetrical, masonry-inspired gallery with category filters, hover zoom/overlay, Live Website + View Details actions. |
-| `/services` | Starter / Professional / Premium packages, comparison table, add-ons, timeline, FAQ accordion, custom-project CTA. |
-| `/contact` | Project enquiry form with validation, availability sidebar, contact channels, closing statement. |
-| `/blog` | Published blog articles from Supabase (or the three built-in starter posts when Supabase is not configured). |
-| `/blog/[slug]` | Article page with Markdown-ish body rendering, tags, cover, related CTA and prev/next metadata. |
-| `not-found` | Localized custom 404 with `noindex`. |
-| `/id/...` | Indonesian versions of every public page. `/en/...` permanently redirects to the canonical root URL. |
-| `/admin`, `/admin/login` | Password-protected content dashboard (English-only, `noindex`, excluded from locale routing). |
-| `/sitemap.xml`, `/robots.txt` | Localized URLs with `hreflang` alternates, published projects and blog posts. `robots.txt` disallows `/admin` and `/api/`. |
-| `/api/contact` | `GET` delivery status, `POST` enquiry (see below). |
-| `/api/admin/upload` | Authenticated image upload to the Supabase `portfolio-media` bucket. |
+Semua konten Work, Case Studies, dan Blog dibaca dari Supabase. Tidak ada data seed di kode; saat database masih kosong, halaman publik menampilkan empty state yang rapi sampai Anda menambahkan konten lewat admin.
 
----
+### Langkah 1 — Buat project Supabase
 
-## Project structure
+1. Buka [supabase.com](https://supabase.com) dan login.
+2. Buat project baru (catat database password bila diminta).
+3. Tunggu sampai project selesai provisioning.
 
-```
-app/
-  (site)/[lang]/          localized public pages: home, work, case-studies, blog, services, contact, 404
-  admin/                  login + dashboard (overview, projects, blog), server actions, noindex
-  api/contact/route.ts    delivery endpoint (Resend or webhook)
-  api/admin/upload/       authenticated Supabase Storage upload
-  sitemap.ts, robots.ts, icon.svg, globals.css
-proxy.ts                  locale rewrite/redirect + admin session guard
-components/
-  layout/                 Footer, BackToTop
-  navigation/             Navbar, Logo
-  providers/              Providers (MotionConfig), SmoothScroll (Lenis)
-  animations/             Preloader, Cursor, Magnetic, Reveal, SplitText, RevealImage, Marquee, ScrollText, HorizontalRail
-  sections/home/          Hero, HeroVisual, AboutMe, Skills, TechStack, Process
-  projects/               WorkGallery, CaseStudyRow, CaseStudyToc, SampleNotice, TechIcon
-  contact/                ContactForm
-  ui/                     Button, DisabledAction, Frames, SectionLabel, Accordion, CtaPanel, BrandIcons, PageHero
-data/
-  site-config.ts          name, role, URL, email, socials, nav, availability
-  projects.ts             seed case studies + gallery entries (also fallback when Supabase is unset)
-  projects.id.ts          Indonesian seed project copy
-  blog.ts                 seed blog posts (EN/ID, fallback when Supabase is unset)
-  i18n/                   en.ts / id.ts dictionaries for all UI and metadata copy
-  services.ts             packages, comparison, add-ons, timeline, FAQs
-  skills.ts               skills, tech stack, process
-lib/
-  contact.ts              zod schema + option lists shared by form and API
-  motion.ts               shared easings / transitions
-  lenis.ts                smooth-scroll handle, scroll lock, scrollToTop
-  utils.ts                cn(), isPublishableHref()
-design/
-  mockups/                Hand-built HTML/CSS device mockups + local photos/fonts
-  render_mockups.py       renders mockups → public/images/projects/*.jpg
-  og-card.html            Open Graph card source (1200×630)
-  render_og.py            renders the card → public/og.jpg
-public/
-  images/                 project mockups (desktop + mobile), portrait
-  og.jpg                  social sharing image
-```
+### Langkah 2 — Jalankan SQL migration
 
-Presentation components never hard-code business content; edit the files in `data/` instead.
+Buka **Supabase Dashboard → SQL Editor → New query**, lalu jalankan file berikut **berurutan**:
 
----
+1. `supabase/migrations/0001_init.sql`
+2. `supabase/migrations/0002_api_role_grants.sql`
 
-## Editing your content
+Yang dibuat oleh migration:
 
-### `data/site-config.ts`
-- `name`, `mark`, `role`, `location`, `tagline`, `description`.
-- `url` — set this to your real production URL. It is used for `metadataBase`, canonical URLs, Open Graph, `sitemap.xml` and `robots.txt`.
-- `email` / `socials` — see [Honest placeholders](#honest-placeholders).
-- `availabilityLabel`, `available`, `responseTime` — shown in the hero, mobile menu, footer and contact sidebar.
-- `contentUpdated` — the `lastModified` date used by the sitemap. Bump it when content changes.
+- Tabel `public.projects` untuk Work + Case Studies (satu model data bersama, English + Indonesian opsional).
+- Tabel `public.blog_posts` untuk blog.
+- Trigger `updated_at` otomatis.
+- RLS: publik (`anon`) hanya bisa membaca baris berstatus `published`.
+- Grants SQL untuk role `anon`, `authenticated`, dan `service_role`.
+- Bucket Storage publik `portfolio-media` beserta policy baca publik.
 
-### `data/projects.ts`
-Each project powers `/case-studies`, `/case-studies/[slug]`, `/work` and the home rail. Fields include `slug`, `title`, `category`, `summary`, `description`, `technologies`, `duration`, `projectType`, `industry`, `year`, `role`, `cover`, `visual`, plus the case-study body (`overview`, `problem`, `goals`, `strategy`, `designDirection`, `development`, `solution`, `deliverables`), `results`, `liveUrl`, `desktopImage`, `mobileImage`, `isSample`, `demoBrand`.
+Catatan:
 
-- To add a project, copy an entry, give it a new `slug`, pick a `category` from `categories` and a `visual` key (`business`, `landing`, `commerce`, `corporate`, `portfolio`, `application`).
-- `results` — **leave `null` unless you have real, verifiable numbers.** The Results section is rendered only when this is a non-empty string. Never put invented metrics here.
-- `liveUrl` — **leave `null` unless the site is actually online.** The UI then shows a disabled "Live website not linked yet" state instead of a dead button.
-- `isSample` / `demoBrand` — when `isSample` is `true`, amber notices on the case studies and gallery explain that the entry is a fictional demo concept. Replace the copy and screenshots with a real project you have permission to publish, then set `isSample: false` and `demoBrand: null`.
+- `0001_init.sql` aman dijalankan ulang pada database yang sudah ada; ia juga menghapus kolom lama `is_sample` dan `demo_brand` bila sebelumnya pernah ada.
+- Jika pernah muncul error **`permission denied for table projects`** atau **`permission denied for table blog_posts`**, itu berarti grants SQL belum diterapkan. Jalankan `0002_api_role_grants.sql` di SQL Editor, lalu restart server.
+- Jika muncul error **`relation "public.projects" does not exist`**, jalankan `0001_init.sql` terlebih dahulu.
 
-### `data/services.ts`
-- `packages` — three packages (`starter`, `professional`, `premium`), each with `price` (currently the placeholder `Starting from Rp X.XXX.XXX`), `audience`, feature list and CTA label. Edit `price` to your real starting price and update `pricingNote` if needed. The page always shows a small "Prices are editable placeholders" note from `data/services.ts`; remove or reword it once real prices are in place.
-- `comparison`, `addons`, `timeline`, `timelineNote`, `faqs` — edit freely; the page derives every section from these arrays.
+### Langkah 3 — Ambil kredensial API
 
-### `data/skills.ts`
-`skills` (6 cards), `stack` (interactive tab list of 7 tools) and `process` (6 steps).
+Di Supabase Dashboard buka **Project Settings → API**:
 
-### Images
-Project images live in `public/images/projects/` as `<visual>.jpg` (2000×1500 desktop) and `<visual>-mobile.jpg` (1170×2532). Replace them with real screenshots of the same names, or point `cover` / `desktopImage` / `mobileImage` at new files.
+- **Project URL** → `NEXT_PUBLIC_SUPABASE_URL`
+- **anon public key** → `NEXT_PUBLIC_SUPABASE_ANON_KEY`
+- **service_role secret key** → `SUPABASE_SERVICE_ROLE_KEY`
 
----
+`SUPABASE_SERVICE_ROLE_KEY` hanya boleh dipakai di server (sudah begitu di project ini) dan **tidak boleh** diekspos ke browser atau dikirim ke git.
 
-## Bilingual site, theme & admin CMS
+### Langkah 4 — Isi `.env.local`
 
-- **Languages:** English is the default at `/`; Indonesian lives under `/id/...`. `proxy.ts` rewrites unprefixed pages to the internal `/en/...` tree, redirects `/en/...` to the canonical root URL, and leaves `/admin` and `/api` untouched. Every page, metadata block, sitemap entry and JSON-LD block is localized. The navbar language toggle preserves the current page.
-- **Dark mode:** `data-theme="dark"` on `<html>` inverts the palette tokens (Warm Ivory ↔ Charcoal, Soft Lime accent). The choice is saved in `localStorage` under `ibraf-theme` and applied before paint to avoid a flash.
-- **Admin:** `/admin/login` uses `ADMIN_PASSWORD` and an HMAC-signed, `HttpOnly`, `Secure`, `SameSite=Lax` session cookie signed with `ADMIN_SESSION_SECRET` (16+ characters). Login attempts are rate-limited (5 failures per 10 minutes per IP, in-memory). Every admin page and server action re-checks the session.
-- **One shared project model:** Work and Case Studies both read/write the same `projects` table. Each project has English fields plus optional Indonesian overrides; blank Indonesian fields fall back to English. Draft projects are hidden from public pages. Blog posts use the same pattern (`blog_posts`).
-- **Storage:** cover/desktop/mobile images upload through the authenticated `/api/admin/upload` handler to the public `portfolio-media` bucket. `next/image` allows `https://**.supabase.co/**` plus the configured `NEXT_PUBLIC_SUPABASE_URL` origin (set it at build time when using a custom/self-hosted Supabase domain).
-- **Cache refresh:** mutations call `updateTag("projects" | "blog")` and revalidate the affected localized paths plus `/sitemap.xml`. Under Next.js Cache Components, a page built before the change can be served stale once while it refreshes, so the next request shows fresh content.
-
-### Supabase setup
-
-1. Create a Supabase project.
-2. Run `supabase/migrations/0001_init.sql` in the SQL editor (schema, triggers, RLS policies, `portfolio-media` bucket).
-3. Copy `.env.example` to `.env.local` and fill in:
+Contoh isi (ganti dengan nilai asli Anda):
 
 ```bash
+NEXT_PUBLIC_SITE_URL=https://ibraf.com
+
 NEXT_PUBLIC_SUPABASE_URL=https://<project-ref>.supabase.co
-NEXT_PUBLIC_SUPABASE_ANON_KEY=...
-SUPABASE_SERVICE_ROLE_KEY=...
-ADMIN_PASSWORD=...
-ADMIN_SESSION_SECRET=...   # e.g. openssl rand -hex 32
+NEXT_PUBLIC_SUPABASE_ANON_KEY=<anon-key>
+SUPABASE_SERVICE_ROLE_KEY=<service-role-key>
+
+ADMIN_PASSWORD=<password-panjang-acak>
+ADMIN_SESSION_SECRET=<hasil-openssl-rand-hex-32>
 ```
 
-When Supabase is **not** configured, the public site uses the built-in seed projects and starter blog posts, and `/admin` stays locked with a setup notice. When Supabase **is** configured, public pages read from the database; an empty database shows empty states instead of the seeds, so create/publish content via `/admin`.
+Membuat session secret:
+
+```bash
+openssl rand -hex 32
+```
+
+### Langkah 5 — Login admin dan tambahkan konten
+
+1. Restart `npm run dev` setelah mengubah `.env.local`.
+2. Buka `http://localhost:3000/admin/login`.
+3. Login dengan `ADMIN_PASSWORD`.
+4. Buka menu **Work & Case Studies** atau **Blog**, klik **New project** / **New post**.
+5. Isi kolom English (wajib). Kolom Indonesian opsional; jika kosong, halaman `/id` otomatis memakai teks English.
+6. Upload cover / desktop / mobile image lewat form (masuk ke bucket `portfolio-media`), atau isi path lokal `/images/...`.
+7. Set status ke **published** agar tampil di halaman publik. Draft hanya terlihat di admin.
+8. Setelah simpan/hapus, cache publik dan sitemap otomatis direvalidasi.
+
+### Opsional — kosongkan semua konten lama
+
+Jika ingin memastikan database benar-benar kosong sebelum mengisi konten baru, jalankan sekali di SQL Editor:
+
+```sql
+delete from public.projects;
+delete from public.blog_posts;
+```
+
+Tindakan ini permanen. Anda juga bisa menghapus per item dari admin.
 
 ---
 
-## Honest placeholders
+## 3. Setup email contact form
 
-This build ships without any invented credentials, clients or results. Until you fill them in, the UI is explicit about what is not real yet:
+Form di `/contact` mengirim `POST` ke `/api/contact`. Endpoint hanya melaporkan sukses jika penyedia email benar-benar menerima pesan. Pesan tidak disimpan di database maupun filesystem.
 
-| What | Default | How the UI behaves | How to activate |
-| --- | --- | --- | --- |
-| Projects | 6 sample concepts with fictional demo brands (Marlow & Co., Pockit, Tanah & Clay, Aksara, Mira Sutedja, Atlas) | Amber "Sample case study" notices on the index, detail pages and gallery; `results` and `liveUrl` are `null`, so no metrics are claimed and live-site buttons are disabled "not linked yet" states. | Replace entries in `data/projects.ts`, add real screenshots, set `isSample: false`, `demoBrand: null`, and fill `results` / `liveUrl` only if true. |
-| Prices | `Starting from Rp X.XXX.XXX` | Shown with a "prices are editable placeholders" note. | Edit `price` values in `data/services.ts`. |
-| Email & socials | `hello@yourdomain.com`, `+62 XXX XXX XXXX`, unlinked profiles | Rendered as non-clickable copy with a "Not linked yet" badge; no broken `mailto:` or `#` links. | Set real `value` and `href` in `socials` (`mailto:…`, `https://wa.me/…`, profile URLs). |
-| Site URL | `https://yourdomain.com` | Used in metadata, sitemap, robots and JSON-LD. | Set `site.url` in `data/site-config.ts`. |
-| Contact delivery | Unconfigured | The form shows an amber notice and any submission fails honestly with "not connected". | Configure Resend or a webhook (below). |
+Penerima default sudah diatur ke **`ibrahimaufa.03@gmail.com`**.
 
-`isPublishableHref()` in `lib/utils.ts` is the gate that decides whether a channel becomes a clickable link.
+### Opsi A — Resend (disarankan)
 
----
-
-## Contact form
-
-The form lives in `components/contact/ContactForm.tsx` and posts JSON to `app/api/contact/route.ts`.
-
-- **Fields:** Full Name, Email, Company / Business Name (optional), Project Type, Estimated Budget, Project Description. Fields marked `*` are required.
-- **Validation:** shared zod schema in `lib/contact.ts` (name 2–80 chars, valid email, project type and budget from the option lists, description 20–4000 chars with a live counter). Client validates on blur and submit, sets `aria-invalid` / `aria-describedby`, and focuses the first invalid field. The API re-validates every request and returns `422` with `fieldErrors`.
-- **Package preselect:** `/contact?package=starter|professional|premium|custom` (used by the Services page CTAs) preselects a matching budget range and shows a clearable "Interested in: …" chip.
-- **Spam:** an off-screen honeypot field (`faxNumber`); filled honeypots are rejected by the schema without sending anything. Requests are also rate-limited to **5 submissions per 10 minutes per IP** (in-memory, best effort).
-- **No storage:** messages are never written to a database or the filesystem. Success is reported **only** when the configured provider accepts the message.
-- **Delivery status check:** on load the form calls `GET /api/contact`; if `configured` is `false` it shows an amber banner explaining that the form is not connected yet and that messages will not be sent.
-
-### Environment variables
-
-Copy `.env.example` to `.env.local` and configure **one** of the two options.
-
-**Option A — Resend (all three required):**
+1. Buat akun di [resend.com](https://resend.com) dan buat API key.
+2. Tambahkan ke `.env.local`:
 
 ```bash
-RESEND_API_KEY=re_...
-CONTACT_TO_EMAIL=you@yourdomain.com
-CONTACT_FROM_EMAIL=hello@yourdomain.com   # must be on a domain verified in Resend
+RESEND_API_KEY=re_xxxxxxxxxxxxxxxxx
+# Opsional, default sudah ibrahimaufa.03@gmail.com:
+CONTACT_TO_EMAIL=ibrahimaufa.03@gmail.com
+# Opsional. Default: IBRAF Portfolio <onboarding@resend.dev>
+CONTACT_FROM_EMAIL=IBRAF Portfolio <onboarding@resend.dev>
 ```
 
-**Option B — any webhook** (Zapier, Make, n8n, Formspark, your own endpoint). Used only when the three Resend variables above are not all set:
+3. Untuk produksi, verifikasi domain Anda di Resend (misalnya `ibraf.com`), lalu ubah `CONTACT_FROM_EMAIL` ke alamat pada domain tersebut, contoh:
 
 ```bash
-CONTACT_WEBHOOK_URL=https://example.com/hooks/contact
-CONTACT_WEBHOOK_SECRET=optional-bearer-token   # sent as Authorization: Bearer <secret>
+CONTACT_FROM_EMAIL=IBRAF Portfolio <hello@ibraf.com>
 ```
 
-The webhook receives a `POST` with:
+Catatan pengiriman:
+
+- Dengan `onboarding@resend.dev` (sender uji Resend), email hanya bisa dikirim ke alamat pemilik akun Resend. Jika alamat akun Resend Anda adalah `ibrahimaufa.03@gmail.com`, konfigurasi ini langsung bisa dipakai untuk uji coba.
+- Untuk mengirim ke alamat lain atau produksi jangka panjang, gunakan domain terverifikasi di Resend.
+
+### Opsi B — Webhook
+
+Jika tidak memakai Resend, isi:
+
+```bash
+CONTACT_WEBHOOK_URL=https://contoh.com/hooks/contact
+CONTACT_WEBHOOK_SECRET=token-rahasia-opsional
+```
+
+Webhook menerima `POST` JSON:
 
 ```json
 {
   "type": "contact.submission",
-  "submittedAt": "2026-12-21T10:00:00.000Z",
+  "submittedAt": "2026-12-26T10:00:00.000Z",
   "subject": "New project enquiry — Rani Pratama (Pratama Studio)",
   "data": {
     "name": "Rani Pratama",
@@ -208,69 +182,130 @@ The webhook receives a `POST` with:
 }
 ```
 
-### API responses (`/api/contact`)
+Bila `CONTACT_WEBHOOK_SECRET` diisi, header `Authorization: Bearer <secret>` ikut dikirim.
 
-| Status | Body `error` | When |
+### Perilaku API `/api/contact`
+
+| Status | Body `error` | Kapan |
 | --- | --- | --- |
-| `200` | — | Provider accepted the message (`{ "ok": true, "message": "Message sent." }`). |
-| `503` | `not_configured` | No provider is configured; nothing was sent or stored. |
-| `429` | `rate_limited` | More than 5 attempts from one IP within 10 minutes (`Retry-After` header set). |
-| `422` | `validation_error` | Schema failed; includes `fieldErrors`. |
-| `415` | `unsupported_media_type` | Request is not `application/json`. |
-| `413` | `payload_too_large` | Body exceeds 32 KB. |
-| `400` | `invalid_request` / `invalid_json` | Unreadable or malformed body. |
-| `502` | `delivery_failed` | Provider rejected or timed out (10 s timeout). The form tells the visitor the message was **not** sent. |
+| `200` | — | Provider menerima pesan (`{ ok: true }`). |
+| `503` | `delivery_unavailable` | Belum ada provider yang dikonfigurasi. |
+| `429` | `rate_limited` | Lebih dari 5 percobaan per IP dalam 10 menit (`Retry-After` disertakan). |
+| `422` | `validation_error` | Validasi zod gagal; response berisi `fieldErrors`. |
+| `415` | `unsupported_media_type` | Request bukan `application/json`. |
+| `413` | `payload_too_large` | Body lebih dari 32 KB. |
+| `400` | `invalid_request` / `invalid_json` | Body tidak terbaca atau JSON tidak valid. |
+| `502` | `delivery_failed` | Provider menolak atau timeout (10 detik). Pesan tidak terkirim. |
 
-`GET /api/contact` returns `{ configured, provider, missing }` (for example `missing: ["RESEND_API_KEY", …]`) and never exposes secrets.
-
-> **Note on rate limiting:** the limiter is per server instance memory, which is fine for a single self-hosted process. On serverless/multi-instance hosts, swap `checkRateLimit()` for a shared store (e.g. Upstash Redis) if you need strict limits.
+Rate limit bersifat in-memory per instance server; untuk deployment multi-instance/serverless dengan trafik tinggi, ganti dengan penyimpanan bersama seperti Upstash Redis.
 
 ---
 
-## Motion & accessibility
+## 4. Deployment
 
-- **Preloader:** an inline script adds `html.intro-pending` on first visit (per session) and the overlay counts to 100 then lifts away. It is skipped for `prefers-reduced-motion` and remembered via `sessionStorage["ibraf-intro"]`. Without JavaScript the overlay stays hidden and content is visible.
-- **Lenis** smooth scrolling with anchor offset for the fixed header; disabled under reduced motion. Scroll is locked while the mobile menu is open.
-- **GSAP + ScrollTrigger** powers the pinned horizontal rail on the home page (desktop ≥1024 px only; touch/smaller screens get a native snap-scroll rail) and the scroll-highlighted paragraph in case studies. On mobile the rail is never pinned (`pin-spacer` count is 0) and reveals fall back cleanly.
-- **Motion** (`MotionConfig reducedMotion="user"`) drives page transitions, scroll reveals, staggered split text, image reveals, nav active-pill transitions, filter layout animations, magnetic buttons and the contact success panel.
-- **Custom cursor** (desktop, fine pointer only): dot + ring that grows over interactive elements and shows a "View" label over project media (`data-cursor-label`). Native cursor stays usable; all controls are standard links/buttons.
-- **Reduced motion:** all of the above degrade — no preloader, no Lenis, no pinning, no hidden-until-scrolled content — verified with `prefers-reduced-motion: reduce`.
-- **Keyboard & semantics:** skip link, landmarks (`header`, `nav`, `main`, `footer`), labelled form controls with error messaging, accordion buttons with `aria-expanded`/`aria-controls`, tablist keyboard navigation for the tech stack, focus management in the mobile menu and contact success panel, visible focus rings.
+### Environment variables di hosting (Vercel/Netlify/Node host)
 
----
-
-## SEO & performance
-
-- Per-page localized `metadata` (title, description, canonical, `hreflang` en/id/x-default alternates, Open Graph, Twitter card) built on `site.url` and `public/og.jpg`.
-- JSON-LD `Person`/`WebSite` in `app/(site)/[lang]/layout.tsx`.
-- `app/sitemap.ts` lists every static page, project slug and published blog slug in both languages with `hreflang` alternates and `lastModified` from `site.contentUpdated`; `app/robots.ts` points to the sitemap and disallows `/admin` and `/api/`.
-- `next/image` with explicit sizes, responsive `srcset`, lazy loading by default and `preload` only on the hero visual; local images are optimised by Next.js.
-- Fonts loaded via `next/font/google` (Instrument Serif, Manrope, JetBrains Mono) with `display: swap`.
-- Public pages use Next.js cached/partial prerendering with tag revalidation after admin changes; dynamic project/blog routes and 404s stream on demand. Project mockups are pre-sized JPGs produced offline.
-
----
-
-## Regenerating design assets
-
-Requires Google Chrome/Chromium on `PATH` and Python 3 with Pillow.
+Tambahkan semua variabel berikut di dashboard hosting:
 
 ```bash
-python3 design/render_mockups.py            # all 12 device mockups → public/images/projects/
-python3 design/render_mockups.py business   # just one
-python3 design/render_og.py                 # design/og-card.html → public/og.jpg (1200×630)
+NEXT_PUBLIC_SITE_URL=https://domain-anda.com
+NEXT_PUBLIC_SUPABASE_URL=
+NEXT_PUBLIC_SUPABASE_ANON_KEY=
+SUPABASE_SERVICE_ROLE_KEY=
+ADMIN_PASSWORD=
+ADMIN_SESSION_SECRET=
+RESEND_API_KEY=
+CONTACT_TO_EMAIL=ibrahimaufa.03@gmail.com
+CONTACT_FROM_EMAIL=IBRAF Portfolio <hello@domain-anda.com>
 ```
 
-`design/mockups/*.html` are standalone pages styled by `mock.css` / `mobile.css` with photos and local fonts in `design/mockups/assets/`. Edit them freely to refresh the sample visuals, or replace the JPGs in `public/images/projects/` with real screenshots.
+Opsional: `CONTACT_WEBHOOK_URL`, `CONTACT_WEBHOOK_SECRET`.
+
+### Langkah deploy
+
+1. Pastikan domain final sudah diisi di `NEXT_PUBLIC_SITE_URL` (default fallback: `https://ibraf.com`).
+2. Jalankan `npm run build` secara lokal untuk memastikan tidak ada error.
+3. Deploy ke Vercel atau hosting Node yang mendukung Next.js 16. Untuk Vercel, cukup hubungkan repository dan isi environment variables.
+4. Setelah live, cek:
+   - `/`, `/id`, `/work`, `/case-studies`, `/blog`, `/services`, `/contact`
+   - `/sitemap.xml`, `/robots.txt`, `/manifest.webmanifest`, `/blog/rss.xml`
+   - `/admin/login` lalu login dan buat satu konten published
+   - kirim satu pesan lewat `/contact` dan pastikan masuk ke `ibrahimaufa.03@gmail.com`
+5. Submit sitemap di **Google Search Console** (`https://domain-anda.com/sitemap.xml`) dan daftarkan properti domain.
+
+Catatan `next/image`: gambar dari Supabase Storage `*.supabase.co` sudah diizinkan otomatis. Jika memakai Supabase self-hosted/custom domain, set `NEXT_PUBLIC_SUPABASE_URL` saat build agar origin-nya diizinkan.
 
 ---
 
-## Deploying
+## 5. Mengedit konten non-database
 
-1. Set `site.url` to the final domain in `data/site-config.ts`.
-2. Fill in real email/social links, prices and project entries (replace the sample notices as described above).
-3. Add the Resend or webhook variables to your host's environment settings (`.env.local` is git-ignored).
-4. For the admin dashboard, add `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `ADMIN_PASSWORD` and `ADMIN_SESSION_SECRET`, and run `supabase/migrations/0001_init.sql` in Supabase.
-5. `npm run build && npm run start`, or deploy to Vercel/Netlify/any Node host that supports Next.js 16. Set the Supabase URL at build time so `next/image` allows that media origin; hosted `*.supabase.co` projects work automatically.
-6. If you change the domain, update any platform-level redirects and verify the OG card at your live URL (`/og.jpg`).
-# portofolio
-# portofolio
+| Yang ingin diubah | File |
+| --- | --- |
+| Nama, brand, URL, email, sosial, tahun copyright, `contentUpdated` | `data/site-config.ts` |
+| Semua teks UI & metadata English | `data/i18n/en.ts` |
+| Semua teks UI & metadata Indonesian | `data/i18n/id.ts` |
+| Paket layanan, harga, perbandingan, add-on, timeline, FAQ | `data/i18n/en.ts` dan `data/i18n/id.ts` bagian `services` |
+| Skills, tech stack, proses | `data/i18n/en.ts` / `id.ts` bagian `home`, `data/skills.ts` |
+| Project / case study / blog | Admin `/admin` (Supabase) |
+| Warna & token desain | `app/globals.css` |
+| Gambar OG | `public/og.jpg` |
+| Ikon & manifest | `app/icon.svg`, `app/apple-icon.png`, `public/icons/`, `app/manifest.ts` |
+
+Presentation components tidak menyimpan konten bisnis; ubah data di file di atas.
+
+### URL dan SEO
+
+- `site.url` membaca `NEXT_PUBLIC_SITE_URL` (fallback `https://ibraf.com`).
+- Semua halaman publik punya canonical + hreflang `en`, `id`, `x-default`.
+- `/en/...` redirect permanen ke URL root English; `/id/...` dilayani apa adanya.
+- Halaman yang tidak ditemukan mengembalikan status 404 dan `noindex`; `proxy.ts` mengecek slug blog/case study yang published sebelum response dimulai agar slug yang tidak ada/draft tidak menjadi soft 404.
+- JSON-LD memakai data nyata dari project/blog yang published.
+- `sitemap.xml` memuat semua halaman statis, project, dan blog published dalam dua bahasa dengan `lastModified` dari `updated_at`.
+- `robots.txt` melarang `/api/` dan `/admin`, serta menunjuk ke sitemap.
+- RSS blog English tersedia di `/blog/rss.xml`.
+- Security headers aktif di `next.config.ts` (nosniff, frame deny, referrer policy, permissions policy, HSTS).
+
+---
+
+## 6. Struktur project
+
+```text
+app/
+  (site)/[lang]/              halaman publik: home, work, case-studies, blog, services, contact, 404
+  admin/                      login + dashboard (overview, projects, blog), server actions, noindex
+  api/contact/route.ts        pengiriman email contact form
+  api/admin/upload/route.ts   upload gambar terautentikasi ke Supabase Storage
+  blog/rss.xml/route.ts       RSS feed blog
+  manifest.ts, robots.ts, sitemap.ts, icon.svg, apple-icon.png, globals.css
+proxy.ts                      locale rewrite/redirect, guard session admin, cek slug detail (404 nyata)
+components/
+  layout/ navigation/ providers/ animations/
+  sections/home/ projects/ contact/ admin/ seo/ ui/
+data/
+  site-config.ts              identitas situs, URL, email, sosial, nav
+  projects.ts                 tipe Project + helper
+  blog.ts                     tipe BlogPost
+  skills.ts                   skills, stack, process
+  i18n/en.ts, id.ts           kamus seluruh teks UI + metadata
+lib/
+  content.ts                  pembacaan konten publik dari Supabase (cache + tag)
+  supabase.ts                 client Supabase (read + admin)
+  contact.ts                  skema zod contact form
+  seo.ts, structured-data.ts  helper metadata + JSON-LD
+  admin/                      auth, session, schemas, actions, data
+supabase/migrations/
+  0001_init.sql               skema, trigger, RLS, bucket, grants
+  0002_api_role_grants.sql    perbaikan grants role API untuk database yang sudah ada
+public/
+  images/ og.jpg icons/       aset gambar & ikon
+```
+
+---
+
+## 7. Catatan admin & cache
+
+- Login admin memakai password `ADMIN_PASSWORD` + cookie `HttpOnly`, `Secure`, `SameSite=Lax` yang ditandatangani HMAC dengan `ADMIN_SESSION_SECRET` (minimal 16 karakter; gunakan 32+).
+- Percobaan login dibatasi 5 kegagalan per 10 menit per IP (in-memory).
+- Setiap halaman dan server action admin memeriksa ulang sesi.
+- Operasi CRUD memakai `SUPABASE_SERVICE_ROLE_KEY` di server dan memanggil `updateTag` untuk tag `projects`/`blog` serta `revalidatePath` untuk halaman publik dan sitemap.
+- Dengan Next.js Cache Components, request publik pertama tepat setelah perubahan bisa sesaat masih menyajikan hasil cache lama sebelum diperbarui; request berikutnya sudah fresh.
